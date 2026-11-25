@@ -66,7 +66,9 @@ Sync immediately after an outside spend: waiting until funds return can let avai
 
 The [manager](../setup.md#roles-and-permissions) can call `setAmountPerEpoch`, `setEpochInterval` or `setMaxBudget` with `SET_SETTINGS_PERMISSION_ID`. Each setter syncs automatically. Rate changes preserve accrued availability; lowering the cap can reduce it.
 
-Pausing the plugin leaves accrual running. To resume from zero, unpause and checkpoint in the same governance proposal. The `DAO.sol` contract needs `PAUSE_PERMISSION_ID` on the plugin and `CHECKPOINT_PERMISSION_ID` on the budget.
+Pausing stops execution, but availability continues growing up to the budget cap and funding limits. With a stream of 1 USDC/hour capped at 10 USDC, a sufficiently funded stream paused for 24 hours can offer 10 USDC immediately on resumption, still buying the same fixed token amount in an Open Fill buyback. Missed fills are not queued; the next successful run resets availability to zero.
+
+To restart from zero, execute `writeCheckpoint()` and `unpause()` in the same governance transaction. This clears accrued availability without moving funds. `sync()` preserves current availability and does not clear it. The `DAO.sol` contract needs `CHECKPOINT_PERMISSION_ID` on the budget and `PAUSE_PERMISSION_ID` on the plugin; the supplied recipe grants the latter to the guardian, so governance must grant it to the `DAO.sol` contract before it can perform both calls.
 
 ## See also
 

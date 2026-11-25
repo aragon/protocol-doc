@@ -7,7 +7,7 @@ source: capital-tree/src/actions/OpenFillAction.sol, capital-tree/src/solvers/Ge
 
 # Open Fill
 
-Open Fill exchanges its input for a fixed amount of another token, then passes the output to child actions. Combine it with a [Stream budget](../budgets/stream.md) for a growing offer, as in the [recurring buyback example](../examples/buyback.md).
+Open Fill lets any solver permitted to trigger the flow take the offered tokens in exchange for delivering at least the configured amount of the requested token. It then passes the output to child actions. Combine it with a [Stream budget](../budgets/stream.md) for a growing offer, as in the [recurring buyback example](../examples/buyback.md).
 
 ## Core concepts
 

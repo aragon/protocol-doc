@@ -41,7 +41,7 @@ See [composing new flows](../../guides/compose-capital-tree.md) for the recipe p
 
 ## Example: swap, retain and donate
 
-In this example, a protocol runs a token buyback using USDC to purchase MYTOKEN through a progressive auction: the USDC offered grows over time until a **solver**—a contract that executes the exchange—fills the order. Purchased tokens are split: 20% is retained by the treasury and 80% is donated to a staking vault to benefit existing stakers.
+In this example, a protocol runs a token buyback using USDC to purchase MYTOKEN through a reverse Dutch auction: the USDC offered for a fixed token quantity grows over time until a **solver**—a contract that executes the exchange—fills the order. Purchased tokens are split: 20% is retained by the treasury and 80% is donated to a staking vault to benefit existing stakers.
 
 The [recipe](../../guides/compose-capital-tree.md) selects registered budget, action and splitter components, configures their settings, and connects them into the tree below.
 

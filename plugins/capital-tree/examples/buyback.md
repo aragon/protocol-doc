@@ -20,7 +20,7 @@ flowchart LR
 
 ## How solvers compete on price
 
-The offer starts at zero and rises against a fixed token demand: a **Dutch auction**. A solver compares the USDC offered with the cost of sourcing 100 MYTOKEN and executing the transaction.
+The offer starts at zero in a **reverse Dutch auction**: the amount offered for a fixed token quantity rises over time until a solver fills the order. The buyback price is measured in USDC per MYTOKEN. A solver compares the USDC offered with the cost of sourcing 100 MYTOKEN and executing the transaction.
 
 ![The USDC offer grows to 8, above the 7.8 USDC market value of 100 MYTOKEN, then resets to zero after each fill.](buyback/offer-vs-market.svg)
 

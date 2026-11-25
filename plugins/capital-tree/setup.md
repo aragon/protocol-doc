@@ -68,6 +68,10 @@ The supplied buy-and-burn recipe installs these [permissions](../../core/permiss
 | Guardian | `PAUSE_PERMISSION_ID` on plugin | Pauses or resumes runs |
 | `DAO.sol` contract | `CHECKPOINT_PERMISSION_ID` on Stream budget | Starts or restarts the stream |
 
+The manager controls the flow's economic terms: it can increase the spending rate, raise or remove the budget cap, and reduce the tokens required per fill. A compromised manager can therefore configure exchanges that deplete the treasury's input token for negligible return. Assign this role to governance or a trusted multisig. The supplied recipe requires a nonzero cap at installation, but the manager can subsequently remove it by setting `maxBudget` to zero.
+
+These permissions apply to the configured components. Replacing the tree requires `CONFIGURE_PERMISSION_ID`, held by the `DAO.sol` contract; the manager role alone does not grant arbitrary treasury execution.
+
 ## Fund and run
 
 Funds belong in the `DAO.sol` contract. Read `budget()` on the plugin to find its Stream budget, then call `sync()` after depositing USDC. See [operating the stream](budgets/stream.md#operate-the-stream) for later deposits and withdrawals.
