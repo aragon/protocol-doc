@@ -44,7 +44,7 @@ struct Asset {
 }
 ```
 
-`Asset.token` can reference any ERC20 contract; USDC is only an example input token. Amounts use the chosen token's smallest units: for example, 1 USDC is `1_000_000`.
+`Asset.token` can reference any ERC20 contract, subject to the [token behavior](#trust-boundaries) the checks and calls expect; USDC is only an example input token. Amounts use the chosen token's smallest units: for example, 1 USDC is `1_000_000`.
 
 A swap may receive more than its declared minimum output. This extra amount is **surplus**. If a swap requires 100 MYTOKEN but receives 110:
 
@@ -65,10 +65,12 @@ Before installation, simulate successful and failing triggers with the complete 
 
 Choose trusted components: they prepare calls using treasury authority. Input/output balance checks do not validate every allowance, destination or other treasury asset; actions must check their intended effects. Budget accounting calls are also trusted.
 
+Token behavior matters too. Open Fill and Vault Donate approve a spender and then set that approval back to zero, so a token that rejects a zero approval reverts every run, and a token that rejects changing one nonzero approval to another reverts while an allowance to that spender is outstanding. Transfer fees and rebasing can fail the balance checks.
+
 Calls cannot target the `DAO.sol` contract or plugin. Calls carrying native value need a function selector, but there is no native-spend cap. Built-in recipes use ERC20 tokens.
 
 ## Tracking execution
 
 Use `FlowExecuted` to confirm completion, `NodeExecuted` to inspect each node's input, forwarded output and surplus, and `BudgetCommitted` for accounting. The flow event's input is its budget allocation, not actual spend.
 
-Each trigger has an incrementing **nonce** to distinguish runs. The `DAO.sol` contract's `Executed` events record the submitted batches. See the [plugin source](https://github.com/aragon/capital-tree/blob/47eb5ef56e8f83822d832e23da49dc76b103d37c/src/CapitalTreePlugin.sol) for event fields and execution-ID encoding.
+Each trigger has an incrementing **nonce** to distinguish runs. The `DAO.sol` contract's `Executed` events record the submitted batches. A node whose action builds no calls, such as Keep, emits `NodeExecuted` with an execution ID but has no matching `Executed` event. See the [plugin source](https://github.com/aragon/capital-tree/blob/47eb5ef56e8f83822d832e23da49dc76b103d37c/src/CapitalTreePlugin.sol) for event fields and execution-ID encoding.

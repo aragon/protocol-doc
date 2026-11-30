@@ -6,7 +6,7 @@ Start with [Run a recurring buyback](buyback.md) to see how Stream, Open Fill an
 |---|---|
 | [Buy and Burn](./buy-and-burn.md) | Stream → Open Fill → Burn |
 | [Buyback with a Fee](./buyback-with-fee.md) | Stream → Open Fill → weighted Burn and Transfer |
-| [Buyback and Donate: avKAT](./avkat-buyback.md) | Stream → Open Fill → vault donation |
+| [Buyback and Donate: avKAT](./avkat-buyback.md) | Stream → Open Fill → weighted fee Transfer and vault donation |
 | [Payroll](./payroll.md) | Stream → weighted transfers |
 | [Merkle Claims](./merkle-claims.md) | Merkle entitlement → caller-selected beneficiary |
 

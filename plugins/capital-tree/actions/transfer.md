@@ -9,8 +9,8 @@ source: capital-tree/src/actions/TransferAction.sol
 
 Use Transfer for a fixed recipient, such as a fee destination. The `DAO.sol` contract sends this branch's full allocation to that address, completing the [leaf](../concepts.md#leaves-complete-the-flow). For a caller-selected recipient, use [Transfer to Beneficiary](transfer-to-beneficiary.md).
 
-- **Check**: the recipient's balance rose by the amount. This catches tokens that return `false`
-  instead of reverting. Tokens that deduct a transfer fee or change balances during the transfer can fail this exact-receipt check.
+- **Check**: the recipient's balance rose by at least the amount. This catches tokens that return `false`
+  instead of reverting. Tokens that deduct a transfer fee or reduce balances during the transfer can fail this receipt check.
 - **Recipient**: set at initialization, with no setter. Changing it means a new flow (`setFlow`).
 
 ## Configuration

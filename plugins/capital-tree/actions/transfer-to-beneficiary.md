@@ -9,8 +9,8 @@ source: capital-tree/src/actions/TransferToBeneficiaryAction.sol
 
 A [leaf action](../concepts.md#leaves-complete-the-flow) that pays a **beneficiary**, the recipient selected by the [caller through node data](../concepts.md#a-trigger-runs-the-flow). It sends the whole allocation and declares zero output.
 
-- **Check**: the beneficiary's balance rose by the amount. This catches tokens that return `false`
-  instead of reverting. As with [Transfer](./transfer.md), tokens that change the amount received can fail this exact-receipt check.
+- **Check**: the beneficiary's balance rose by at least the amount. This catches tokens that return `false`
+  instead of reverting. As with [Transfer](./transfer.md), tokens that reduce the amount received can fail this receipt check.
 - **Who picks the address**: the caller. Use it only where the caller may direct the funds: under a
   [`MerkleClaimBudget`](../budgets/merkle-claim.md) (only the claiming account can trigger) or on a flow
   whose trigger is restricted. On a flow anyone can trigger with a stream or balance budget, anyone
