@@ -63,7 +63,7 @@ The [balance checks](../../execution.md#inputs-and-outputs) require full deliver
 ### Using [GenericFillSolver](https://github.com/aragon/capital-tree/blob/47eb5ef56e8f83822d832e23da49dc76b103d37c/src/solvers/GenericFillSolver.sol)
 
 - The operator calls `trigger(nodeData)`; the solver supplies empty budget data.
-- Only the configured `DAO.sol` contract can call `fillOffer`. It decodes the Open Fill node's data as [`Action[]`](../../../../core/execution.md) and executes that batch in order.
+- Only the configured `DAO.sol` contract can call `fillOffer`. It decodes the Open Fill node's data as [`Action[]`](../../../../core/execution.md) and executes that batch in order. This applies to any call from that contract, not only to fills this solver triggered: a governance proposal or another plugin executing through it can make the solver run a batch. Do not leave token balances or allowances on the solver between fills.
 - Each call uses the supplied calldata. Build transfers, approvals and swaps explicitly, with `value: 0`: this executor sends no native value and does not substitute callback amounts into the batch.
 - `sweep(token, recipient)` sends the solver's entire token balance to the recipient. The operator or the solver itself within a batch can call it.
 
@@ -121,7 +121,7 @@ The example below uses [viem](https://viem.sh/docs/contract/encodeFunctionData) 
 
 Obtain a swap quote with the solver as caller and output recipient, enforcing at least `demandedAmount` of output. Here `quote` is your adapter's normalized result: `sellAmount` and `value` are bigint; `allowanceTarget` is the spender; `to` and `data` specify the swap call. The spender and swap target may differ.
 
-This batch collects the offered tokens, swaps them, and sends exactly the demanded amount to the `DAO.sol` contract. Remaining output stays with the solver for later withdrawal using `sweep`.
+This batch collects the offered tokens, swaps them, and sends exactly the demanded amount to the `DAO.sol` contract. Remaining output stays with the solver: end the batch with a `sweep` call on the solver itself, or withdraw right after the fill, because any call from the `DAO.sol` contract can make the solver run a batch (see `fillOffer` above).
 
 ```javascript
 import {

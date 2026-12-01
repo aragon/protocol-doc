@@ -24,6 +24,8 @@ The [repository installation guide](https://github.com/aragon/capital-tree/blob/
 
 You need a [governed `DAO.sol` contract](../../framework/dao-factory.md), the network's [PluginSetupProcessor](../../framework/plugin-setup-processor.md), and a published Capital Tree version in a [PluginRepo](../../framework/plugin-repo.md). A PluginRepo is an onchain catalogue of installable versions.
 
+The `DAO.sol` contract must run OSx 1.3.0 or later: the plugin's balance checks rely on it rejecting a nested `execute`. The supplied recipes also grant `TRIGGER_PERMISSION_ID` to `ANY_ADDR` without a condition, which the contract's permission manager accepts from OSx 1.4.0. On an earlier version, the approved installation reverts when it executes.
+
 The Capital Tree publisher deploys the shared component implementations, their registry and the setup contract, then publishes the setup as a plugin version. The **registry** associates names such as `StreamBudget@1` with implementation addresses. Each flow reuses these implementations through separate instances with its own settings and state.
 
 If Capital Tree has not been published on your network, follow the [deployment runbook](https://github.com/aragon/capital-tree/blob/47eb5ef56e8f83822d832e23da49dc76b103d37c/README.md#deploy) first. This shared deployment is separate from installing each client's flow.
@@ -67,6 +69,7 @@ The supplied buy-and-burn recipe installs these [permissions](../../core/permiss
 | Manager | `SET_SETTINGS_PERMISSION_ID` on Stream budget and Open Fill | Changes stream and purchase settings |
 | Guardian | `PAUSE_PERMISSION_ID` on plugin | Pauses or resumes runs |
 | `DAO.sol` contract | `CHECKPOINT_PERMISSION_ID` on Stream budget | Starts or restarts the stream |
+| Open Fill action | `CHECKPOINT_PERMISSION_ID` on Stream budget | Restarts the stream when the demand changes |
 
 The manager controls the flow's economic terms: it can increase the spending rate, raise or remove the budget cap, and reduce the tokens required per fill. A compromised manager can therefore configure exchanges that deplete the treasury's input token for negligible return. Assign this role to governance or a trusted multisig. The supplied recipe requires a nonzero cap at installation, but the manager can subsequently remove it by setting `maxBudget` to zero.
 

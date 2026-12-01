@@ -83,7 +83,13 @@ Setup initializes each clone once, then combines `requiredPermissions` with the 
 
 ## Clone addresses
 
-Before approving, verify the prepared plugin with `pluginAddress(dao, abi.encode(recipe), index)`. Use index 0 for the first preparation of that recipe for that `DAO.sol` contract; subsequent preparations increment it. Different recipes produce different addresses, so the proposal's address commits to its configuration.
+Before approving, verify three things in the proposal's `applyInstallation` call:
+
+1. **The plugin.** It equals `pluginAddress(dao, abi.encode(recipe), index)` on the setup contract. Different recipes produce different addresses, so the address commits to the configuration.
+2. **The setup reference.** Its `pluginSetupRef` names the official Capital Tree PluginRepo. Anyone can publish a repo whose setup wraps the official one and adds grants.
+3. **The permission list.** `keccak256(abi.encode(permissions))` equals `permissionsHash(plugin)` on the setup contract, so the proposal grants exactly what the official setup prepared.
+
+The index counts every preparation of that recipe for that `DAO.sol` contract, by any caller: the first uses 0 and each later one increments it. Take the plugin and its index from the processor's `InstallationPrepared` event of your own preparation rather than assuming 0. A proposal built for an index that someone else's preparation used reverts when it executes.
 
 
 ## Registry and replacement

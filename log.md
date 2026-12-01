@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-11-30
+
+- Corrected the Capital Tree pages against the source: added the fee branch to the avKAT example, the Open Fill checkpoint grant and the minimum OSx versions to setup, the full voter check to the compose guide, and token-behavior, solver-custody and event caveats.
+
 ## 2026-11-19
 
 - Added Capital Tree concepts, execution, component interfaces, setup and recipe composition guidance from source snapshot `47eb5ef`, with recurring-buyback and distribution examples.
