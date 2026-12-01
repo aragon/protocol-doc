@@ -1,5 +1,14 @@
 # Change log
 
+## 2026-11-30
+
+- Corrected the Capital Tree pages against the source: added the fee branch to the avKAT example, the Open Fill checkpoint grant and the minimum OSx versions to setup, the full voter check to the compose guide, and token-behavior, solver-custody and event caveats.
+
+## 2026-11-19
+
+- Added Capital Tree concepts, execution, component interfaces, setup and recipe composition guidance from source snapshot `47eb5ef`, with recurring-buyback and distribution examples.
+- Consolidated solver integration into one guide covering GenericFillSolver, offer queries, node-data encoding and submission with viem; linked component definitions and pinned source files. Capital Tree repository consolidation remains separate.
+
 ## 2026-10-16
 
 - Extended the approved voice pilot across the repository's authored prose; preserved source-derived ABI content, technical examples, and operating rules. Independent fidelity and voice reviews are complete; human review of the draft PR is pending.
