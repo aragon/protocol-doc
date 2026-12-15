@@ -58,6 +58,7 @@ Lock tokens, delegate voting power, and assign relative weights to registered ga
 - [Withdrawals](./ve-governance/withdrawals.md) covers tickets, waiting periods, and fees.
 - [Setup and administration](./ve-governance/setup.md) identifies the v1.4 component set and permissions.
 - [Client examples](./ve-governance/clients.md) compares publicly documented integrations; the [Katana reference case](./ve-governance/katana.md) examines its position, vault, and reward flows.
+- [Audit coverage](./ve-governance/audit-coverage.md) compares the current Solidity files with Halborn’s scope and remediation references.
 
 ## Capital Distributor
 
@@ -66,7 +67,7 @@ Make calculated token entitlements claimable from a DAO treasury:
 - [Capital Distributor](./capital-distributor.md) introduces campaigns and the payout flow.
 - [Campaigns and claims](./capital-distributor/campaigns.md) covers timing, cumulative amounts, fees, and redirection.
 - [Merkle allocations](./capital-distributor/merkle-allocations.md) specifies proof encoding and root updates.
-- [Payout actions](./capital-distributor/payouts.md) covers direct transfers, vault deposits, funding, and execution authorization.
+- [Payout actions](./capital-distributor/payouts.md) covers direct transfers, vault deposits, VE locks, funding, and execution authorization.
 - [Setup and administration](./capital-distributor/setup.md) explains installation permissions and the registries.
 
 ## Capital Tree

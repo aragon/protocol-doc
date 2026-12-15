@@ -1,12 +1,12 @@
 ---
 type: guide
 title: Deploy VE Governance
-source: ve-governance/script/deploy/DeployGauges_v1_4_0.s.sol, ve-governance/src/factory/GaugesDaoFactory_v1_4_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/Makefile, ve-governance/test/v1_4_0/fork/e2e.t.sol
+source: ve-governance/script/deploy/DeployGauges_v1_4_0.s.sol, ve-governance/src/factory/GaugesDaoFactory_v1_4_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/Makefile, ve-governance/test/v1_4_0/fork/e2e.t.sol, ve-governance/.github/workflows/test.yml
 ---
 
 # Deploy VE Governance
 
-This guide covers [`DeployGauges_v1_4_0.s.sol`](https://github.com/aragon/ve-governance/blob/408ad144cf33c016b9ef1a2a6118f394a7ff439c/script/deploy/DeployGauges_v1_4_0.s.sol). The [version map](../plugins/ve-governance/versions-and-upgrades.md) identifies the components used by each retained configuration.
+This guide covers [`DeployGauges_v1_4_0.s.sol`](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/script/deploy/DeployGauges_v1_4_0.s.sol). The [version map](../plugins/ve-governance/versions-and-upgrades.md) identifies the components used by each retained configuration.
 
 Build and test the checkout using the [repository instructions](https://github.com/aragon/ve-governance/blob/develop/README.md#local-development) before running this script.
 
@@ -41,7 +41,7 @@ The v1.4 script reads these variables:
 
 The Makefile's v1.4 preview and deployment targets also use `RPC_URL`. The broadcast target uses `ETHERSCAN_API_KEY` for verification. Foundry can load script variables from `.env`; shell command arguments such as `--rpc-url "$RPC_URL"` require `RPC_URL` to be exported in that shell.
 
-The v1.4 script does not read `WARMUP_PERIOD` or `MULTISIG_PROPOSAL_EXPIRATION_PERIOD`. Editing them does not change this configuration. Its token-handling path still reads `TOKEN2_ADDRESS` when mock-token mode is off, so set it explicitly to zero for a single-token deployment.
+The v1.4 script reads `TOKEN2_ADDRESS` when mock-token mode is off, so set it explicitly to zero for a single-token deployment.
 
 The example contains historical network settings and contract addresses. Each OSx and multisig dependency must exist on the chain served by `RPC_URL`; the example addresses are not a deployment registry.
 
@@ -75,7 +75,9 @@ The script constructs the implementations and setup, creates a one-time `GaugesD
 
 ## Fork validation
 
-Earlier configurations have active fork suites. The v1.4 [`fork/e2e.t.sol`](https://github.com/aragon/ve-governance/blob/408ad144cf33c016b9ef1a2a6118f394a7ff439c/test/v1_4_0/fork/e2e.t.sol) is commented out, so filtering for that file will not test v1.4 on a target network.
+The [CI fork job](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/.github/workflows/test.yml#L185-L247) uses an Alchemy Sepolia endpoint. If the provider returns HTTP 403 with “App is inactive”, the fork failed before the tests ran. Restore the provider app or update the CI configuration to use an active Sepolia app, then rerun the job. Changing a local `RPC_URL` only affects local runs.
+
+Earlier configurations have active fork suites. The v1.4 [`fork/e2e.t.sol`](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/test/v1_4_0/fork/e2e.t.sol) is commented out, so filtering for that file will not test v1.4 on a target network.
 
 An active fork test must use the selected factory, setup, dependencies, and real token at a recorded chain and block. It should exercise the full position lifecycle: create, delegate, vote, begin withdrawal, wait, and withdraw or cancel, with the chosen transfer, split, merge, and fee settings.
 

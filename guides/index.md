@@ -25,6 +25,7 @@ Follow the reading order below, with links to the concepts each guide uses.
 
 - [Lock, delegate, and vote with VE](./use-ve-governance.md) follows the holder's transactions, reads gauge results for a chosen block, and completes an exit.
 - [Distribute tokens through a Merkle campaign](./distribute-tokens.md) turns a recipient list into a campaign, authorizes the DAO's payout calls, and submits a claim.
+- [Turn a Distributor claim into a VE position](./distribute-ve-locks.md) registers the encoder and authorizes the DAO to lock the recipient’s payout.
 
 These walkthroughs use the component repositories' build environments and an installed component set. Their compiler and dependency requirements are described in those repositories.
 

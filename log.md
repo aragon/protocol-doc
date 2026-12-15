@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-15
+
+- Updated the VE Governance and Capital Distributor source snapshots, mapped VE audit coverage, added five client references and documented Merkle claims that create VE positions.
+
 ## 2026-11-30
 
 - Corrected the Capital Tree pages against the source: added the fee branch to the avKAT example, the Open Fill checkpoint grant and the minimum OSx versions to setup, the full voter check to the compose guide, and token-behavior, solver-custody and event caveats.

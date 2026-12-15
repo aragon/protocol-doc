@@ -35,7 +35,7 @@ For 1,000 newly claimable units at 250 basis points, the recipient gets 975 and 
 
 ## Claim callers and destinations
 
-Anyone can call `claimCampaignPayout(id, recipient, strategyData, encoderData)`. It verifies entitlement for `recipient` and pays that recipient. To redirect their own allocation, its holder calls `claimCampaignPayoutToAddress`; that method verifies the caller's entitlement and uses the supplied payout address.
+The plugin lets anyone call `claimCampaignPayout(id, recipient, strategyData, encoderData)`. It verifies entitlement for `recipient` and pays that recipient. To redirect their own allocation, its holder calls `claimCampaignPayoutToAddress`; that method verifies the caller's entitlement and uses the supplied payout address. An encoder can further restrict submission. The [VE lock encoder](../../guides/distribute-ve-locks.md#who-can-submit-the-claim) checks the caller against the payout address even for redirected claims.
 
 `PayoutClaimed` identifies the entitlement holder and net amount, including for redirected claims. The destination address is not a field in that event.
 

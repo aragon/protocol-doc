@@ -24,7 +24,7 @@ The configured [curve](./ve-governance/voting-power.md) determines how much powe
 
 A gauge is an address and metadata record. Casting a vote records weights without calling that address, moving funds, or executing a DAO proposal. Your protocol defines the reward budget, snapshot block, eligible gauges, allocation calculation, and recipients.
 
-[Capital Distributor](./capital-distributor.md) can pay a recipient list calculated from those results. Connecting them requires a process that reads the weights and publishes the resulting entitlements; neither component performs that conversion automatically.
+[Capital Distributor](./capital-distributor.md) can pay a recipient list calculated from those results. A campaign can also [lock each payout in VE](../guides/distribute-ve-locks.md). Your application reads the weights and publishes the resulting entitlements.
 
 The [user and integration walkthrough](../guides/use-ve-governance.md) follows a position from deposit through voting and exit. The [setup page](./ve-governance/setup.md) covers installation, component discovery, and administrative authority.
 

@@ -16,7 +16,7 @@ It suits airdrops, grants, rewards, or allocations calculated from [VE gauge res
 1. A [campaign](./capital-distributor/campaigns.md) selects an allocation strategy and payout path.
 2. The strategy reports the recipient's total entitlement. The included [Merkle strategy](./capital-distributor/merkle-allocations.md) verifies it against a root.
 3. The plugin subtracts previous claims and any strategy fee, then records the claimed total.
-4. The [DAO executes the payout](./capital-distributor/payouts.md), transferring treasury tokens directly or depositing them into a configured vault.
+4. The [DAO executes the payout](./capital-distributor/payouts.md), transferring tokens directly, depositing them in a vault, or creating a VE position.
 
 The encoder builds actions; the DAO executes them. A reverting execution rolls back the claim record and payments together.
 
@@ -24,6 +24,6 @@ The encoder builds actions; the DAO executes them. A reverting execution rolls b
 
 Campaign creation records configuration without transferring tokens or reserving a budget. Campaigns share the DAO treasury, and claims depend on its available balance and execution permissions.
 
-[Installation](./capital-distributor/setup.md) creates an execution condition with no allowed calls. The DAO must authorize each token or vault call used by its campaigns. A valid Merkle proof alone does not make a payout executable.
+[Installation](./capital-distributor/setup.md) creates an execution condition with no allowed calls. The DAO must authorize each token, vault, or escrow call used by its campaigns. A valid Merkle proof alone does not make a payout executable.
 
-The [walkthrough](../guides/distribute-tokens.md) creates a Merkle campaign, prepares its payout authorization, and submits a claim. These pages describe the [recorded source snapshot](../repositories.md); the included payout paths are direct token transfers and the vault deposit encoder.
+The [walkthrough](../guides/distribute-tokens.md) creates a Merkle campaign, prepares its payout authorization, and submits a claim. To mint a position NFT for each recipient, follow [Turn a Distributor claim into a VE position](../guides/distribute-ve-locks.md).

@@ -72,7 +72,7 @@ selector. Creating the campaign emits `CampaignCreated` with its ID.
 
 Tokens must be held by the DAO address for claims to succeed. Campaign creation does not reserve those funds; other
 campaigns and DAO actions can spend the same treasury balance. The [payout page](../plugins/capital-distributor/payouts.md)
-covers vault calls and token behavior.
+covers vault calls and token behavior. For a campaign that issues VE position NFTs, [replace the direct payout with the VE lock encoder](./distribute-ve-locks.md).
 
 ## 3. Claim the allocation
 
