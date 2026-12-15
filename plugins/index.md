@@ -1,6 +1,8 @@
 # Plugins
 
-Plugins add decision-making, allocation, and distribution capabilities to a DAO through the [plugin framework](../framework/index.md). The governance plugins below use the shared [proposal](../common/proposal.md) lifecycle. VE Governance records gauge allocations, while Capital Distributor executes eligible claims against the DAO treasury.
+A `DAO.sol` contract installs plugins through the [plugin framework](../framework/index.md). Proposal-based governance plugins share [common building blocks](../common/index.md), including the [proposal lifecycle](../common/proposal.md) and [membership model](../common/membership.md).
+
+VE Governance records gauge allocations, Capital Distributor pays eligible claims from the DAO treasury, and Capital Tree automates recurring capital flows.
 
 **Exact signatures for the proposal-governance plugins:** the generated ABI references include their public functions, events, errors and constants with NatSpec: [token voting](../abi/token-voting-plugin/index.md), [multisig](../abi/multisig-plugin/index.md), [admin](../abi/admin-plugin/index.md), [SPP](../abi/staged-proposal-processor-plugin/index.md), [lock to vote](../abi/lock-to-vote-plugin/index.md).
 
@@ -26,7 +28,7 @@ Approval by a fixed member set: a proposal passes once `minApprovals` members ap
 
 ## Admin Plugin
 
-Direct execution by a single trusted address, no vote, no window, for bootstrapping and fully-controlled DAOs:
+Direct execution by a single trusted address, no vote, no window, for bootstrapping and fully-controlled `DAO.sol` contracts:
 
 - [Admin Plugin](./admin-plugin.md) — the zero-width proposal lifecycle, the centralization trade-off, and migrating away.
 
@@ -66,6 +68,17 @@ Make calculated token entitlements claimable from a DAO treasury:
 - [Merkle allocations](./capital-distributor/merkle-allocations.md) specifies proof encoding and root updates.
 - [Payout actions](./capital-distributor/payouts.md) covers direct transfers, vault deposits, funding, and execution authorization.
 - [Setup and administration](./capital-distributor/setup.md) explains installation permissions and the registries.
+
+## Capital Tree
+
+Compose and run recurring, automated capital flows for buybacks, swaps, treasury operations and more:
+
+- [Capital Tree](./capital-tree.md) — the overview and reading paths. **Start here.**
+- [Concepts](./capital-tree/concepts.md) — how budgets, nodes, actions and splitters form a flow, with a worked example.
+- [Budgets](./capital-tree/budgets/index.md) — how much capital is available: a balance, a stream or a claimable entitlement.
+- [Actions](./capital-tree/actions/index.md) and [splitters](./capital-tree/splitters/index.md) — what happens to each allocation and how it branches.
+- [Examples](./capital-tree/examples/index.md) — compose the pieces into buybacks, donations and distributions.
+- [Setup and permissions](./capital-tree/setup.md) — install a flow and control who can run or change it.
 
 ## Where to start
 
