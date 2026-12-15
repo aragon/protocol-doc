@@ -6,7 +6,7 @@ source: ve-governance/script/deploy/DeployGauges_v1_4_0.s.sol, ve-governance/src
 
 # Deploy VE Governance
 
-This guide covers [`DeployGauges_v1_4_0.s.sol`](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/script/deploy/DeployGauges_v1_4_0.s.sol). The [version map](../plugins/ve-governance/versions-and-upgrades.md) identifies the components used by each retained configuration.
+This guide covers [`DeployGauges_v1_4_0.s.sol`](https://github.com/aragon/ve-governance/blob/develop/script/deploy/DeployGauges_v1_4_0.s.sol). The [version map](../plugins/ve-governance/versions-and-upgrades.md) identifies the components used by each retained configuration.
 
 Build and test the checkout using the [repository instructions](https://github.com/aragon/ve-governance/blob/develop/README.md#local-development) before running this script.
 
@@ -75,9 +75,9 @@ The script constructs the implementations and setup, creates a one-time `GaugesD
 
 ## Fork validation
 
-The [CI fork job](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/.github/workflows/test.yml#L185-L247) uses an Alchemy Sepolia endpoint. If the provider returns HTTP 403 with “App is inactive”, the fork failed before the tests ran. Restore the provider app or update the CI configuration to use an active Sepolia app, then rerun the job. Changing a local `RPC_URL` only affects local runs.
+The [CI fork job](https://github.com/aragon/ve-governance/blob/develop/.github/workflows/test.yml#L185-L247) uses an Alchemy Sepolia endpoint. If the provider returns HTTP 403 with “App is inactive”, the fork failed before the tests ran. Restore the provider app or update the CI configuration to use an active Sepolia app, then rerun the job. Changing a local `RPC_URL` only affects local runs.
 
-Earlier configurations have active fork suites. The v1.4 [`fork/e2e.t.sol`](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/test/v1_4_0/fork/e2e.t.sol) is commented out, so filtering for that file will not test v1.4 on a target network.
+Earlier configurations have active fork suites. The v1.4 [`fork/e2e.t.sol`](https://github.com/aragon/ve-governance/blob/develop/test/v1_4_0/fork/e2e.t.sol) is commented out, so filtering for that file will not test v1.4 on a target network.
 
 An active fork test must use the selected factory, setup, dependencies, and real token at a recorded chain and block. It should exercise the full position lifecycle: create, delegate, vote, begin withdrawal, wait, and withdraw or cancel, with the chosen transfer, split, merge, and fee settings.
 

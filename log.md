@@ -2,7 +2,7 @@
 
 ## 2026-12-15
 
-- Updated the VE Governance and Capital Distributor source snapshots, mapped VE audit coverage, added five client references and documented Merkle claims that create VE positions.
+- Updated the VE Governance and Capital Distributor source snapshots, added five client references and documented Merkle claims that create VE positions.
 
 ## 2026-11-30
 

@@ -7,7 +7,7 @@ source: osx-capital-distributor/script/utils/GenerateMerkleTree.s.sol, osx-capit
 # Capital Distributor Merkle tools
 
 These Foundry scripts generate data for
-[MerkleDistributorStrategy](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/src/allocatorStrategies/MerkleDistributorStrategy.sol). Run commands from the [repository root](https://github.com/aragon/osx-capital-distributor/blob/development/README.md#local-development) after installing dependencies. Its Foundry configuration grants read/write access to that directory.
+[MerkleDistributorStrategy](https://github.com/aragon/osx-capital-distributor/blob/development/src/allocatorStrategies/MerkleDistributorStrategy.sol). Run commands from the [repository root](https://github.com/aragon/osx-capital-distributor/blob/development/README.md#local-development) after installing dependencies. Its Foundry configuration grants read/write access to that directory.
 
 ## Recipient data
 

@@ -7,9 +7,9 @@ source: osx-capital-distributor/src/payoutActionEncoders/VotingEscrowLockPayoutA
 
 # Turn a Distributor claim into a VE position
 
-Use `VotingEscrowLockPayoutActionEncoder` when the recipient should receive a [VE position NFT](../plugins/ve-governance/positions.md) instead of liquid tokens or vault shares. For a new claim of 1,000 tokens with a 2.5% strategy fee, the DAO locks 975 tokens for the recipient and transfers 25 to the fee recipient. The claim consumes the full 1,000.
+Use [`VotingEscrowLockPayoutActionEncoder`](https://github.com/aragon/osx-capital-distributor/blob/development/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol) when the recipient should receive a [VE position NFT](../plugins/ve-governance/positions.md) instead of liquid tokens or vault shares. For a new claim of 1,000 tokens with a 2.5% strategy fee, the DAO locks 975 tokens for the recipient and transfers 25 to the fee recipient. The claim consumes the full 1,000.
 
-Start with the [Merkle campaign walkthrough](./distribute-tokens.md). Keep its allocations, proofs and strategy. Replace the direct payout configuration and authorizations with the steps below. The snippets run inside a Foundry test in the [Distributor checkout](https://github.com/aragon/osx-capital-distributor/tree/4300812ceb7ca192e2c0a30d377155b08c92f47d). Use the walkthrough’s imports in a test directly under `tests/` and add the encoder import.
+Start with the [Merkle campaign walkthrough](./distribute-tokens.md). Keep its allocations, proofs and strategy. Replace the direct payout configuration and authorizations with the steps below. The snippets run inside a Foundry test in the [Distributor checkout](https://github.com/aragon/osx-capital-distributor/tree/development). Use the walkthrough’s imports in a test directly under `tests/` and add the encoder import.
 
 ```solidity
 import {VotingEscrowLockPayoutActionEncoder} from
@@ -31,7 +31,7 @@ distributor.actionEncoderFactory().registerActionEncoder(
 );
 ```
 
-Registration is permissionless and IDs cannot be replaced. The [encoder source](https://github.com/aragon/osx-capital-distributor/blob/6a40cfb3bc7aa467eacad17a4a7fb0daf998c0d2/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol) matches the file named in [Halborn's encoder report](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/audits/VotingEscrowLockPayoutActionEncoder%20Contract%20_%20SSC.pdf). That review covers the encoder only.
+Registration is permissionless and IDs cannot be replaced. The [encoder source at the assessed revision](https://github.com/aragon/osx-capital-distributor/blob/6a40cfb3bc7aa467eacad17a4a7fb0daf998c0d2/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol) matches the file named in [Halborn's encoder report](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/audits/VotingEscrowLockPayoutActionEncoder%20Contract%20_%20SSC.pdf). That review covers the encoder only.
 
 ## 2. Authorize the calls and create the campaign
 

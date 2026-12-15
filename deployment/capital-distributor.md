@@ -6,8 +6,8 @@ source: osx-capital-distributor/script/Deploy.s.sol, osx-capital-distributor/src
 
 # Deploy Capital Distributor
 
-This guide follows [Deploy.s.sol](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/script/Deploy.s.sol) and
-[CapitalDistributorPluginSetup](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/src/CapitalDistributorPluginSetup.sol). The script publishes a plugin repository and
+This guide follows [Deploy.s.sol](https://github.com/aragon/osx-capital-distributor/blob/development/script/Deploy.s.sol) and
+[CapitalDistributorPluginSetup](https://github.com/aragon/osx-capital-distributor/blob/development/src/CapitalDistributorPluginSetup.sol). The script publishes a plugin repository and
 creates a new DAO with Capital Distributor and an Admin plugin. Its `ADMIN_OWNER` controls that Admin plugin.
 
 ## Configure the script
@@ -32,7 +32,7 @@ plugin deployments; this repository does not maintain a verified deployment-addr
 A nonzero fee requires a nonzero recipient. The script casts the fee rate to `uint32` before registration; configure it
 within the documented range of 0 through 1,000. Keep signing credentials out of committed configuration.
 
-[foundry.toml](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/foundry.toml) defines RPC aliases. Its `mainnet` and `sepolia` aliases require `API_KEY_ALCHEMY`;
+[foundry.toml](https://github.com/aragon/osx-capital-distributor/blob/development/foundry.toml) defines RPC aliases. Its `mainnet` and `sepolia` aliases require `API_KEY_ALCHEMY`;
 source verification uses `API_KEY_ETHERSCAN`. The script selects its fork from `CHAIN_NAME` in both setup and execution,
 so that variable must identify the intended chain even when a command also supplies `--rpc-url`.
 
@@ -89,6 +89,6 @@ Read the selected [factory registrations](../plugins/capital-distributor/setup.m
 
 Before funding a campaign, simulate its creation and claim with the intended token, recipient proof, fees, and allowed calls. For a vault campaign, include approval, deposit, and any fee transfer. The [payout reference](../plugins/capital-distributor/payouts.md) documents token-failure handling, vault assumptions, and the calls to authorize.
 
-Tests for these paths are in [the plugin tests](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/tests/CapitalDistributorPluginTest.t.sol),
-[execution-condition tests](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/tests/integration/ExecuteConditionIntegrationTest.t.sol), and
-[vault encoder tests](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/tests/payoutActionEncoders/VaultDepositPayoutActionEncoderTest.t.sol).
+Tests for these paths are in [the plugin tests](https://github.com/aragon/osx-capital-distributor/blob/development/tests/CapitalDistributorPluginTest.t.sol),
+[execution-condition tests](https://github.com/aragon/osx-capital-distributor/blob/development/tests/integration/ExecuteConditionIntegrationTest.t.sol), and
+[vault encoder tests](https://github.com/aragon/osx-capital-distributor/blob/development/tests/payoutActionEncoders/VaultDepositPayoutActionEncoderTest.t.sol).

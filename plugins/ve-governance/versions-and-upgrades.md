@@ -14,16 +14,16 @@ For example, v1.4 imports `VotingEscrowV1_2_0`, `LockV1_2_0`, and `ClockV1_2_0` 
 
 For a new integration, evaluate v1.4 first. Use earlier configurations when maintaining or following a compatible upgrade path for an existing deployment. Season has different mechanics and should be assessed separately.
 
-This table follows the setup imports at the [recorded source snapshot](../../repositories.md):
+The table reflects the [recorded source snapshot](../../repositories.md). Setup links open the current `develop` branch.
 
 | Setup | Voter | Curve | Exit queue | Other relevant components |
 | --- | --- | --- | --- | --- |
-| [v1.0](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/setup/GaugeVoterSetup.sol) | `TokenGaugeVoter` | `QuadraticIncreasingEscrow` | `ExitQueue` | Original escrow, NFT, and clock; configurable warmup |
-| [v1.1](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/setup/GaugeVoterSetup_v1_1_0.sol) | `TokenGaugeVoterV1_1_0` | `QuadraticIncreasingEscrow` | `ExitQueue` | Original escrow, NFT, and clock; configurable warmup |
-| [v1.2](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/setup/GaugeVoterSetup_v1_2_0.sol) | `AddressGaugeVoter` | `LinearIncreasingCurveNoSupply` | `ExitQueue` | v1.2 escrow, NFT, and clock; `EscrowIVotesAdapter` |
-| [v1.3](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/setup/GaugeVoterSetup_v1_3_0.sol) | `AddressGaugeVoter` | `LinearIncreasingCurve` | `ExitQueue` | v1.2 escrow, NFT, and clock; adapter; total-power accounting |
-| [v1.4](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/setup/GaugeVoterSetup_v1_4_0.sol) | `AddressGaugeVoter` | `LinearIncreasingCurve` | `DynamicExitQueue` | v1.2 escrow, NFT, and clock; adapter; updated factory integration |
-| [Season](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/setup/GaugeVoterSetupSeason.sol) | `TokenGaugeVoterSeason` | `QuadraticIncreasingCurveSeason` | `ExitQueue` | Original escrow and NFT with `ClockSeason` |
+| [v1.0](https://github.com/aragon/ve-governance/blob/develop/src/setup/GaugeVoterSetup.sol) | `TokenGaugeVoter` | `QuadraticIncreasingEscrow` | `ExitQueue` | Original escrow, NFT, and clock; configurable warmup |
+| [v1.1](https://github.com/aragon/ve-governance/blob/develop/src/setup/GaugeVoterSetup_v1_1_0.sol) | `TokenGaugeVoterV1_1_0` | `QuadraticIncreasingEscrow` | `ExitQueue` | Original escrow, NFT, and clock; configurable warmup |
+| [v1.2](https://github.com/aragon/ve-governance/blob/develop/src/setup/GaugeVoterSetup_v1_2_0.sol) | `AddressGaugeVoter` | `LinearIncreasingCurveNoSupply` | `ExitQueue` | v1.2 escrow, NFT, and clock; `EscrowIVotesAdapter` |
+| [v1.3](https://github.com/aragon/ve-governance/blob/develop/src/setup/GaugeVoterSetup_v1_3_0.sol) | `AddressGaugeVoter` | `LinearIncreasingCurve` | `ExitQueue` | v1.2 escrow, NFT, and clock; adapter; total-power accounting |
+| [v1.4](https://github.com/aragon/ve-governance/blob/develop/src/setup/GaugeVoterSetup_v1_4_0.sol) | `AddressGaugeVoter` | `LinearIncreasingCurve` | `DynamicExitQueue` | v1.2 escrow, NFT, and clock; adapter; updated factory integration |
+| [Season](https://github.com/aragon/ve-governance/blob/develop/src/setup/GaugeVoterSetupSeason.sol) | `TokenGaugeVoterSeason` | `QuadraticIncreasingCurveSeason` | `ExitQueue` | Original escrow and NFT with `ClockSeason` |
 
 The v1.2 no-supply curve's `supplyAt` reverts, so a governance consumer cannot use it to calculate quorum from total historical escrow voting power.
 
@@ -49,9 +49,9 @@ The repository includes factories for specific transitions:
 
 | Factory | Intended transition |
 | --- | --- |
-| [UpgradeFactory_v1_0_0__v1_2_0.sol](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/factory/upgrades/UpgradeFactory_v1_0_0__v1_2_0.sol) | Original configuration to v1.2 |
-| [UpgradeFactory_v1_0_0__v1_3_0.sol](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/factory/upgrades/UpgradeFactory_v1_0_0__v1_3_0.sol) | Original configuration to v1.3 |
-| [UpgradeFactory_v1_0_0__Season.sol](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/factory/upgrades/UpgradeFactory_v1_0_0__Season.sol) | Original configuration to Season |
+| [UpgradeFactory_v1_0_0__v1_2_0.sol](https://github.com/aragon/ve-governance/blob/develop/src/factory/upgrades/UpgradeFactory_v1_0_0__v1_2_0.sol) | Original configuration to v1.2 |
+| [UpgradeFactory_v1_0_0__v1_3_0.sol](https://github.com/aragon/ve-governance/blob/develop/src/factory/upgrades/UpgradeFactory_v1_0_0__v1_3_0.sol) | Original configuration to v1.3 |
+| [UpgradeFactory_v1_0_0__Season.sol](https://github.com/aragon/ve-governance/blob/develop/src/factory/upgrades/UpgradeFactory_v1_0_0__Season.sol) | Original configuration to Season |
 
 Each factory targets a specific migration. There is no v1.0-to-v1.4 factory in this source tree. The regression test under `test/v1_4_0/upgrade/` imports the v1.3 upgrade factory.
 
@@ -65,11 +65,9 @@ These changes matter for positions created near an upgrade. A pre-upgrade positi
 
 The migration rehearsal must cover positions with future recorded starts, positions still subject to the original warmup, and deposits around checkpoint boundaries. It must also exercise pending withdrawals and delegation under the pause permissions available to the DAO.
 
-Sources: [original escrow](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/escrow/VotingEscrowIncreasing.sol), [newer escrow](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/escrow/VotingEscrowIncreasing_v1_2_0.sol), [original curve](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/src/curve/QuadraticIncreasingCurve.sol), [Audit 4 scope notes](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/audits/AUDIT_4.md).
+Sources: [original escrow](https://github.com/aragon/ve-governance/blob/develop/src/escrow/VotingEscrowIncreasing.sol), [newer escrow](https://github.com/aragon/ve-governance/blob/develop/src/escrow/VotingEscrowIncreasing_v1_2_0.sol), [original curve](https://github.com/aragon/ve-governance/blob/develop/src/curve/QuadraticIncreasingCurve.sol), [Audit 4 scope notes](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/audits/AUDIT_4.md).
 
 ## Review evidence
-
-[VE Governance audit coverage](./audit-coverage.md) maps the four Halborn reports to the pinned files and identifies the later changes to delegation.
 
 The [`audits/`](https://github.com/aragon/ve-governance/tree/de5ecc39adbba3eadf31042d8afa99d11044b0c6/audits) directory contains reports, scope notes, internal review material, and post-audit findings. The [Audit 3 scope](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/audits/AUDIT_3.md) and [Audit 4 scope](https://github.com/aragon/ve-governance/blob/de5ecc39adbba3eadf31042d8afa99d11044b0c6/audits/AUDIT_4.md) describe different changes and explicitly distinguish some excluded components.
 

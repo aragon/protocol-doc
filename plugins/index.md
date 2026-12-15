@@ -58,7 +58,6 @@ Lock tokens, delegate voting power, and assign relative weights to registered ga
 - [Withdrawals](./ve-governance/withdrawals.md) covers tickets, waiting periods, and fees.
 - [Setup and administration](./ve-governance/setup.md) identifies the v1.4 component set and permissions.
 - [Client examples](./ve-governance/clients.md) compares publicly documented integrations; the [Katana reference case](./ve-governance/katana.md) examines its position, vault, and reward flows.
-- [Audit coverage](./ve-governance/audit-coverage.md) compares the current Solidity files with Halborn’s scope and remediation references.
 
 ## Capital Distributor
 
