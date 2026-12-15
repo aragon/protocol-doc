@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+- Edited the VE Governance and Capital Distributor guides and references for clarity. Added a backlog task for choosing between Capital Tree and Capital Router.
 - Updated the VE Governance and Capital Distributor source snapshots, added five client references and documented Merkle claims that create VE positions.
 
 ## 2026-11-30

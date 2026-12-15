@@ -7,25 +7,27 @@ source: ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/src/fa
 
 # VE Governance
 
-VE Governance lets token holders lock tokens and assign voting power across registered destinations called gauges. A protocol can use those weights to allocate incentives, grants, or other resources under its own payout rules.
+With vote escrow (VE), you lock tokens to earn voting power. You can vote directly or delegate your votes to another address.
 
-This section describes the v1.4 component set at the [recorded source snapshot](../repositories.md). It combines position NFTs, a growing voting-power curve, address delegation, gauge voting, and a withdrawal queue. Other configurations in the repository use different components; their version suffixes alone do not identify a deployment.
+Each option on the ballot is a [gauge](./ve-governance/gauge-voting.md). For example, a DAO funding three projects can give each project a gauge and use the votes to divide its budget.
 
 ## What a participant does
 
-1. Deposit tokens in the escrow and receive a [position NFT](./ve-governance/positions.md).
-2. Choose a [delegate](./ve-governance/delegation.md), including their own address.
-3. Assign relative weights to active [gauges](./ve-governance/gauge-voting.md) during a voting window.
-4. Follow the [withdrawal process](./ve-governance/withdrawals.md) to recover the underlying tokens.
+1. Deposit tokens in escrow. You receive a [position NFT](./ve-governance/positions.md) that gives you the right to withdraw them.
+2. [Delegate](./ve-governance/delegation.md) to yourself to vote directly, or choose someone to vote for you.
+3. During the voting window, you or your delegate can split votes among [active gauges](./ve-governance/gauge-voting.md).
+4. When you're ready to exit, [request a withdrawal](./ve-governance/withdrawals.md) and collect your tokens after the waiting period.
 
-The configured [curve](./ve-governance/voting-power.md) determines how much power each position has. The DAO controls gauge eligibility, administrative settings, and upgrades through [OSx permissions](../core/permissions.md).
+In v1.4, your [voting power](./ve-governance/voting-power.md) grows with the amount you lock and the age of your position. The [walkthrough](../guides/use-ve-governance.md) shows each step.
 
 ## From votes to payments
 
-A gauge is an address and metadata record. Casting a vote records weights without calling that address, moving funds, or executing a DAO proposal. Your protocol defines the reward budget, snapshot block, eligible gauges, allocation calculation, and recipients.
+Your protocol chooses which gauges qualify, when to read the results and who receives each gauge's share of the budget.
 
-[Capital Distributor](./capital-distributor.md) can pay a recipient list calculated from those results. A campaign can also [lock each payout in VE](../guides/distribute-ve-locks.md). Your application reads the weights and publishes the resulting entitlements.
+Publish the amounts in a [Capital Distributor](./capital-distributor.md) campaign so recipients can claim them. You can also [lock each payout in VE](../guides/distribute-ve-locks.md).
 
-The [user and integration walkthrough](../guides/use-ve-governance.md) follows a position from deposit through voting and exit. The [setup page](./ve-governance/setup.md) covers installation, component discovery, and administrative authority.
+## Set up governance
 
-For protocol-specific designs, see the [VE client examples](./ve-governance/clients.md) and the [Katana reference case](./ve-governance/katana.md).
+The [setup guide](./ve-governance/setup.md) explains which contracts the factory installs and which [permissions](../core/permissions.md) the DAO receives.
+
+See how [other protocols](./ve-governance/clients.md) use gauges, including how [Katana](./ve-governance/katana.md) automates voting for vault depositors.

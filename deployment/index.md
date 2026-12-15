@@ -13,8 +13,8 @@ Both use a **correct-from-genesis one-shot factory**: everything is configured i
 
 ## Component deployment guides
 
-- [Deploy VE Governance](./ve-governance.md): configure the v1.4 factory script, simulate, and verify the deployed component set.
-- [Deploy Capital Distributor](./capital-distributor.md): publish the plugin and create a DAO, or follow the existing-DAO installation path.
+- [Deploy VE Governance](./ve-governance.md). Configure the v1.4 factory script, simulate the deployment and verify the installed contracts.
+- [Deploy Capital Distributor](./capital-distributor.md). Create a DAO or install the plugin in an existing DAO.
 
 ## Where to start
 

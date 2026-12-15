@@ -6,21 +6,15 @@ source: osx-capital-distributor/src/CapitalDistributorPlugin.sol, osx-capital-di
 
 # Distribute tokens through a Merkle campaign
 
-Use [Capital Distributor](../plugins/capital-distributor.md) to make a recipient list claimable from a DAO treasury. The
-list may come from grants, an incentive program, or [VE gauge results](./use-ve-governance.md#3-read-weights-for-an-allocation).
-The protocol calculates those amounts before creating the campaign.
+Pay a list of recipients from a DAO treasury using [Capital Distributor](../plugins/capital-distributor.md). Start with the amount owed to each address, for example from [VE gauge results](./use-ve-governance.md#3-read-weights-for-an-allocation). Each recipient can prove their allocation and claim it directly.
 
-This walkthrough assumes Distributor is [installed](../plugins/capital-distributor/setup.md), the DAO has the payout
-tokens, and its strategy factory has the included Merkle strategy registered as `bytes32("merkle-distributor-strategy")`,
-the ID used by the repository deployment script. A different registry can use another ID. Read the selected factory
-entry to identify the implementation and fee terms.
+[Install Distributor](../plugins/capital-distributor/setup.md) and fund the DAO with the payout token. Check the Merkle strategy's implementation, ID and fee terms in the DAO's strategy factory. The deployment script uses `bytes32("merkle-distributor-strategy")`. Substitute your registered ID if it differs.
 
-Use the [Distributor repository](https://github.com/aragon/osx-capital-distributor) for build and dependency setup. The Solidity fragments use that checkout's imports and belong inside your Foundry test or script.
-Bind `distributor`, `condition` (installation helper `0`), and `token` to the installed plugin, helper, and payout token.
+Use a Foundry test or script in the [Distributor repository](https://github.com/aragon/osx-capital-distributor). Set `distributor` to the installed plugin, `condition` to installation helper `0` and `token` to the payout token.
 
 ## 1. Prepare allocations and proofs
 
-Use the [Merkle tools](../tooling/capital-distributor-merkle.md) to prepare one total entitlement per recipient, generate a root and proofs, and verify them. Publish the list and proofs so recipients can obtain data for the root you use as `merkleRoot` below.
+Use the [Merkle tools](../tooling/capital-distributor-merkle.md) to generate and verify the tree. Set `merkleRoot` to its root and publish the list and proofs together.
 
 ## 2. Prepare the DAO actions
 
@@ -34,8 +28,7 @@ import {CapitalDistributorPlugin} from "../src/CapitalDistributorPlugin.sol";
 import {ICapitalDistributorPlugin} from "../src/interfaces/ICapitalDistributorPlugin.sol";
 ```
 
-The two actions below authorize direct token transfers and create a campaign. Submit them through your DAO's governance
-process, as described in [managing permissions](./manage-permissions.md). The DAO is the caller of both actions.
+Submit both actions through [DAO governance](./manage-permissions.md). The first lets Distributor transfer the payout token. The second creates the campaign.
 
 ```solidity
 ExecuteSelectorCondition.SelectorTarget memory allowed =
@@ -67,12 +60,9 @@ actions[1] = Action({
 });
 ```
 
-Encoder ID `bytes32(0)` chooses a direct transfer. The strategy's fee, if configured, uses the same token transfer
-selector. Creating the campaign emits `CampaignCreated` with its ID.
+Encoder ID `bytes32(0)` selects a direct transfer. Any fee uses the same transfer permission. Read the campaign ID from `CampaignCreated`.
 
-Tokens must be held by the DAO address for claims to succeed. Campaign creation does not reserve those funds; other
-campaigns and DAO actions can spend the same treasury balance. The [payout page](../plugins/capital-distributor/payouts.md)
-covers vault calls and token behavior. For a campaign that issues VE position NFTs, [replace the direct payout with the VE lock encoder](./distribute-ve-locks.md).
+Other DAO spending can reduce the balance available for claims. Check [token behavior and permissions](../plugins/capital-distributor/payouts.md) before opening the campaign. To issue position NFTs, [use the VE lock encoder](./distribute-ve-locks.md).
 
 ## 3. Claim the allocation
 
@@ -83,16 +73,10 @@ bytes memory strategyData = abi.encode(merkleProof, totalEntitlement);
 uint256 netAmount = distributor.claimCampaignPayout(campaignId, recipient, strategyData, "");
 ```
 
-The contract verifies entitlement, subtracts prior claims and any fee, and asks the DAO to pay the remainder. A relayer
-cannot redirect this method's payout. A holder who wants another destination calls `claimCampaignPayoutToAddress` with
-their own proof.
+The DAO pays `recipient` the amount left after prior claims and fees. Only the entitlement holder can redirect a claim, using `claimCampaignPayoutToAddress` with their own proof.
 
-Read `getClaimedAmount(campaignId, recipient)` for the gross amount consumed, and `isCampaignActive(campaignId)` for state
-and timing. `getCampaignPayout` returns total entitlement, so it needs prior claims and fees subtracted to quote a net
-remaining payout.
+Check eligibility with `isCampaignActive(campaignId)`. To [quote a payout](../plugins/capital-distributor/campaigns.md), subtract `getClaimedAmount` from `getCampaignPayout` and apply the fee to the difference.
 
 ## 4. Change entitlements when needed
 
-Through governance, pause the campaign, call `updateCampaignMerkleRoot` on its strategy with the replacement root, and
-resume it. Publish replacement proofs at the same time. The [root-update rules](../plugins/capital-distributor/merkle-allocations.md#updating-a-root)
-explain the required time bounds and why replacement allocations are cumulative.
+During the claim window, have the DAO pause the campaign, call `updateCampaignMerkleRoot` on the strategy and resume the campaign. Publish new proofs using [cumulative allocations](../plugins/capital-distributor/merkle-allocations.md#updating-a-root).

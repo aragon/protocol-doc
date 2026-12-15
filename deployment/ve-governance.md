@@ -1,20 +1,18 @@
 ---
 type: guide
 title: Deploy VE Governance
-source: ve-governance/script/deploy/DeployGauges_v1_4_0.s.sol, ve-governance/src/factory/GaugesDaoFactory_v1_4_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/Makefile, ve-governance/test/v1_4_0/fork/e2e.t.sol, ve-governance/.github/workflows/test.yml
+source: ve-governance/script/deploy/DeployGauges_v1_4_0.s.sol, ve-governance/src/factory/GaugesDaoFactory_v1_4_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/Makefile, ve-governance/test/v1_4_0/fork/e2e.t.sol
 ---
 
 # Deploy VE Governance
 
-This guide covers [`DeployGauges_v1_4_0.s.sol`](https://github.com/aragon/ve-governance/blob/develop/script/deploy/DeployGauges_v1_4_0.s.sol). The [version map](../plugins/ve-governance/versions-and-upgrades.md) identifies the components used by each retained configuration.
+[`DeployGauges_v1_4_0.s.sol`](https://github.com/aragon/ve-governance/blob/develop/script/deploy/DeployGauges_v1_4_0.s.sol) creates a DAO with a multisig and a separate voting system for each staking token. For other versions, see the [configuration map](../plugins/ve-governance/versions-and-upgrades.md).
 
 Build and test the checkout using the [repository instructions](https://github.com/aragon/ve-governance/blob/develop/README.md#local-development) before running this script.
 
 ## Configure the v1.4 script
 
-If you do not have a local `.env`, copy [`.env.example`](https://github.com/aragon/ve-governance/blob/develop/.env.example) and configure the variables below. The file also contains variables used only by older scripts. Keep private keys out of commits and logs.
-
-The v1.4 script reads these variables:
+Copy [`.env.example`](https://github.com/aragon/ve-governance/blob/develop/.env.example) to a local `.env` if needed. Keep private keys out of commits and logs.
 
 | Variable | Use and units |
 | --- | --- |
@@ -37,29 +35,29 @@ The v1.4 script reads these variables:
 | `DAO_FACTORY` | OSx DAO factory used for the new organization |
 | `PLUGIN_SETUP_PROCESSOR` | OSx installation processor |
 | `PLUGIN_REPO_FACTORY` | OSx plugin-repository factory |
-| `MINT_TEST_TOKENS` | Optional, defaults to false; when true the script creates two mock tokens instead of using configured underlying tokens |
+| `MINT_TEST_TOKENS` | Defaults to false. Set to true to deploy two mock tokens for testing. |
 
-The Makefile's v1.4 preview and deployment targets also use `RPC_URL`. The broadcast target uses `ETHERSCAN_API_KEY` for verification. Foundry can load script variables from `.env`; shell command arguments such as `--rpc-url "$RPC_URL"` require `RPC_URL` to be exported in that shell.
+Set `RPC_URL` for the Makefile targets and `ETHERSCAN_API_KEY` for source verification. Export `RPC_URL` in your shell before passing it to Forge on the command line.
 
-The v1.4 script reads `TOKEN2_ADDRESS` when mock-token mode is off, so set it explicitly to zero for a single-token deployment.
+For a single real token, set `TOKEN2_ADDRESS` to the zero address. The script reads both token addresses when mock tokens are disabled.
 
-The example contains historical network settings and contract addresses. Each OSx and multisig dependency must exist on the chain served by `RPC_URL`; the example addresses are not a deployment registry.
+Check that the OSx and multisig contracts exist at the configured addresses on your target chain.
 
 ### Script settings and contract authority
 
-The table above lists the deployment script's inputs. The [setup reference](../plugins/ve-governance/setup.md#administrative-authority) identifies which settings the DAO can change afterward. [Voting-power implementation choices](../plugins/ve-governance/voting-power.md#implementation-choices) cover constructor parameters and the script's curve selection; [the clock reference](../plugins/ve-governance/gauge-voting.md#the-voting-window) defines its compiled timing rules.
+Check [which settings the DAO can change](../plugins/ve-governance/setup.md#administrative-authority) after deployment. Choose the [curve parameters](../plugins/ve-governance/voting-power.md#implementation-choices) and review the [voting window](../plugins/ve-governance/gauge-voting.md#the-voting-window) before deploying.
 
 ## Simulate a deployment
 
-After completing the environment configuration, the existing Makefile target runs the v1.4 script without broadcasting:
+Simulate the deployment first.
 
 ```sh
 make deploy-preview-1-4-sepolia
 ```
 
-The target name does not select the chain: the simulation runs against whichever network `RPC_URL` serves.
+Despite the target's name, `RPC_URL` selects the network.
 
-The equivalent direct simulation, with `RPC_URL` exported, is:
+For a direct Forge simulation, export `RPC_URL` and run the following command.
 
 ```sh
 forge script script/deploy/DeployGauges_v1_4_0.s.sol:DeployGaugesV1_4_0 \
@@ -67,31 +65,29 @@ forge script script/deploy/DeployGauges_v1_4_0.s.sol:DeployGaugesV1_4_0 \
   -vvvv
 ```
 
-Compare the simulated multisig members and threshold, token addresses, implementation construction parameters, plugin dependencies, fee units, and pause state with the intended configuration. With `MINT_TEST_TOKENS=true`, the simulation deploys mock tokens and does not exercise the configured underlying token contracts.
+Confirm the multisig members and threshold, token addresses, constructor parameters, plugin dependencies, fees and pause settings. Set `MINT_TEST_TOKENS=false` to exercise your actual tokens.
 
 ## Installation and wiring
 
-The script constructs the implementations and setup, creates a one-time `GaugesDaoFactoryV1_4_0`, and calls `deployOnce()`. The [setup reference](../plugins/ve-governance/setup.md) describes the installed components, helper order, wiring, and authority. Using the setup directly requires completing the wiring the factory normally performs.
+The script deploys the implementations and setup, then calls `deployOnce()` on a new `GaugesDaoFactoryV1_4_0`. The factory [connects the contracts and assigns permissions](../plugins/ve-governance/setup.md). If you use the setup directly, complete those steps yourself.
 
 ## Fork validation
 
-The [CI fork job](https://github.com/aragon/ve-governance/blob/develop/.github/workflows/test.yml#L185-L247) uses an Alchemy Sepolia endpoint. If the provider returns HTTP 403 with “App is inactive”, the fork failed before the tests ran. Restore the provider app or update the CI configuration to use an active Sepolia app, then rerun the job. Changing a local `RPC_URL` only affects local runs.
+The v1.4 [fork test](https://github.com/aragon/ve-governance/blob/develop/test/v1_4_0/fork/e2e.t.sol) is commented out. To validate a deployment, run a fork test that exercises the contracts and tokens you plan to use.
 
-Earlier configurations have active fork suites. The v1.4 [`fork/e2e.t.sol`](https://github.com/aragon/ve-governance/blob/develop/test/v1_4_0/fork/e2e.t.sol) is commented out, so filtering for that file will not test v1.4 on a target network.
-
-An active fork test must use the selected factory, setup, dependencies, and real token at a recorded chain and block. It should exercise the full position lifecycle: create, delegate, vote, begin withdrawal, wait, and withdraw or cancel, with the chosen transfer, split, merge, and fee settings.
+Record the chain and block. Deposit, delegate, vote and request withdrawal. Test both completion and cancellation, then verify the configured transfer, split, merge and fee rules.
 
 For migration test coverage and supported transition tooling, see [VE versions and upgrades](../plugins/ve-governance/versions-and-upgrades.md#upgrade-tooling).
 
 ## Broadcast and verify
 
-The existing broadcast target is:
+Once the simulation matches your intended deployment, use this target to broadcast and verify.
 
 ```sh
 make deploy-1-4-sepolia
 ```
 
-It adds broadcast and verification flags to the v1.4 script and uses `RPC_URL`. Run it only after the configured chain, token, dependencies, signer, and deployment terms have been reviewed and the matching simulation succeeds.
+The target uses `RPC_URL`. Confirm the chain and signer before broadcasting.
 
 After deployment:
 
@@ -99,7 +95,5 @@ After deployment:
 - Read `getDeployment()` and `getDeploymentParameters()` from the factory and compare them with the reviewed configuration.
 - Verify the component wiring and permissions, including the removal of temporary factory authority.
 - Verify source code and constructor arguments for the exact implementations and proxies deployed.
-- Check gauge-voter, escrow, and delegation pause states separately. `VOTING_PAUSED` initializes the voter; it does not pause every component.
+- Check the voter, escrow and delegation pause states separately. `VOTING_PAUSED` sets the voter's initial state.
 - Register the intended gauges through an authorized DAO action and validate the application against the deployed component set.
-
-Later upgrades and permission or reference changes do not update the factory's original deployment record.

@@ -7,7 +7,7 @@ source: osx-capital-distributor/src/CapitalDistributorPluginSetup.sol, osx-capit
 
 # Distributor setup and administration
 
-`CapitalDistributorPluginSetup` deploys an upgradeable plugin and a dedicated execution-condition helper. It uses an allocator-strategy factory and action-encoder factory supplied at installation.
+Installing Distributor gives the DAO an upgradeable plugin and a helper that limits which calls the plugin can ask the DAO to execute. Supply two factories, one for allocation strategies and one for payout encoders.
 
 ## Installation
 
@@ -21,16 +21,16 @@ Installation data is `abi.encode(strategyFactory, actionEncoderFactory)`. Both a
 | DAO | Distributor, with the execution condition | `EXECUTE_PERMISSION_ID` |
 | Execution condition | DAO | `MANAGE_SELECTORS_PERMISSION_ID` |
 
-The [PluginSetupProcessor flow](../../framework/plugin-setup-processor.md) applies those changes. Preparing the installation alone does not grant them. The execution condition initially allows no calls; the DAO then authorizes the [payout targets and selectors](./payouts.md#execution-authorization) its campaigns use.
+The [PluginSetupProcessor](../../framework/plugin-setup-processor.md) applies the permissions. The DAO then authorizes the [payout calls](./payouts.md#execution-authorization) each campaign needs.
 
-The DAO receives upgrade authority over the proxy. This setup's `prepareUpdate` reverts with `NotImplemented`.
+The DAO controls proxy upgrades. This setup's `prepareUpdate` reverts with `NotImplemented`.
 
 ## Strategy and encoder registries
 
-Both factories register implementation contracts under `bytes32` IDs. Registration is permissionless, requires interface support, and cannot replace an ID already registered. Strategy registration also records the fee recipient and rate, capped at 10%.
+Anyone can register an implementation that supports the required interface under an unused `bytes32` ID. Each ID permanently identifies one implementation. Strategy registration also sets the fee recipient and rate, capped at 10%.
 
-The factory lookup determines which implementation and fee configuration an ID selects. A descriptive ID alone does not identify who registered it.
+Check the implementation and fee terms in the factory before choosing an ID.
 
-Instances are keyed by type ID, DAO, calling plugin, and initialization parameters. Matching campaigns can reuse an instance, which stores campaign-specific roots or vault addresses by campaign ID. The supplied bases initially make the calling plugin the instance owner and also permit management calls from the DAO.
+The factory reuses an instance when the type ID, DAO, calling plugin and initialization parameters match. An instance stores each campaign's root, vault or escrow by campaign ID. The plugin initially owns the instance. Both the owner and the DAO can manage it.
 
-The [deployment guide](../../deployment/capital-distributor.md) covers the supplied script for a new DAO. An existing DAO can install Distributor through its current governance process.
+Follow the [deployment guide](../../deployment/capital-distributor.md) for a new DAO. An existing DAO can install Distributor through its current governance process.

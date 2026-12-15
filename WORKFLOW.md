@@ -17,6 +17,13 @@ Developers who want to **build on and integrate with** the protocol in Solidity:
 
 Write **onchain** as one word, without a hyphen, in all documentation.
 
+For VE Governance and Capital Distributor, use these editorial checks.
+
+- Start with what the reader wants to do. Name who acts, what changes and what the reader should check next. Explain enough to make the next decision.
+- Introduce a term when the reader needs it. Prefer a plain description if a new label would need an immediate definition.
+- State behavior directly. Keep a negative only when it corrects a likely mistake that affects the integration. Avoid formulaic contrasts and em dashes.
+- Put numbers, exceptions and version details beside the decision they affect. Use examples that clarify the outcome. Keep research notes and temporary CI incidents out of guides.
+
 ## Structure
 
 One product, one graph. Pages live in **area folders** (grouped by architectural role, not by `type`), plus the linear **`guides/`** layer. Each area folder has its own `index.md` (its map). The root carries only the front-door `index.md`, the `backlog/`, `raw/`, `log.md`, and the odd general-purpose page (a glossary).

@@ -23,7 +23,7 @@ Each plugin comes with a **setup** that specifies exactly what to deploy and whi
 - [A hands-on tour of OSx](./guides/hands-on-tour.md) — deploy a DAO and make it act, in one short test.
 - Then the path that fits you: [deploy a DAO](./guides/deploy-a-dao.md) → [launch a governance token](./guides/launch-a-governance-token.md) → [create, vote, execute](./guides/create-vote-execute.md), or, to author your own plugin, [build a plugin](./guides/build-a-plugin.md) → [publish it](./guides/publish-a-plugin.md). Full list and reading order in [guides](./guides/index.md).
 
-For recurring allocations, follow [VE voting](./guides/use-ve-governance.md) and [Merkle distributions](./guides/distribute-tokens.md).
+To allocate rewards by vote, [read VE gauge weights](./guides/use-ve-governance.md) and [publish a Merkle campaign](./guides/distribute-tokens.md).
 
 **Prefer the reference?** Read these two concepts first; everything else builds on them:
 
@@ -37,7 +37,7 @@ Browse by area:
 - **[Core](./core/index.md)** — the DAO contract and its permission system: what a DAO is and how it authorizes actions.
 - **[Common](./common/index.md)** — the shared cross-cutting primitives (now part of osx at `src/common`, formerly the standalone osx-commons): conditions, proposals, membership, ratio, auth, proxies, versioning.
 - **[Framework](./framework/index.md)** — what a plugin *is* and how it's built, published, and installed: the plugin model, base types, setup, PluginRepo, the PluginSetupProcessor, the factories, the registries.
-- **[Plugins](./plugins/index.md)** — governance plugins, [VE Governance](./plugins/ve-governance.md) for gauge allocations, and [Capital Distributor](./plugins/capital-distributor.md) for claimable treasury payments.
+- **[Plugins](./plugins/index.md)** include governance plugins, [VE Governance](./plugins/ve-governance.md) for gauge voting and [Capital Distributor](./plugins/capital-distributor.md) for treasury payments.
 - **[Helpers](./helpers/index.md)** — protocol helpers: the condition library.
 - **[Deployment](./deployment/index.md)** — deploying the protocol and DAOs: the protocol factory and the DAO launchpad.
 - **[Tooling](./tooling/index.md)** — the tooling for building on OSx: the Foundry plugin template and the `just`/Foundry task runner.

@@ -6,15 +6,11 @@ source: ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol, ve-governanc
 
 # Lock, delegate, and vote with VE
 
-This walkthrough follows a holder using the [v1.4 VE component set](../plugins/ve-governance/setup.md). It also shows which
-queries an application needs to present voting and withdrawal state. Build instructions and dependency remappings live
-in the [VE repository](https://github.com/aragon/ve-governance).
+Lock tokens, vote for two gauges and withdraw your deposit using [VE v1.4](../plugins/ve-governance/setup.md). The [VE repository](https://github.com/aragon/ve-governance) covers the build and import paths.
 
-The Solidity snippets show the contract calls an application submits from the holder's wallet. Bind `escrow`, `adapter`,
-`voter`, and `queue` to contracts from the same deployed component set. Use a funded `holder`, a deposit `amount` at least
-as large as `minDeposit()`, and two gauges already registered and active. Each participant transaction must be sent by
-the holder or their chosen voting delegate, as specified below. Calling through another contract makes that contract
-the caller.
+Use `escrow`, `adapter`, `voter` and `queue` from the same deployment. Choose two active gauges. Set `amount` to at least `minDeposit()` and fund `holder` with that amount.
+
+Send the calls from the holder's wallet. If you route them through a contract, the VE contracts see that contract as the caller.
 
 ```solidity
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -28,7 +24,7 @@ import {DynamicExitQueue} from "@queue/DynamicExitQueue.sol";
 
 ## 1. Deposit and choose a delegate
 
-From the holder's wallet, approve the underlying token, create the position, and self-delegate to vote directly:
+Approve the deposit, create the position and delegate to yourself to vote directly.
 
 ```solidity
 IERC20(escrow.token()).approve(address(escrow), amount);
@@ -36,13 +32,11 @@ uint256 tokenId = escrow.createLock(amount);
 adapter.delegate(holder);
 ```
 
-The holder owns the resulting NFT. An application can read `locked(tokenId)` for the amount and recorded start,
-`votingPower(tokenId)` for position power, and `adapter.getVotes(holder)` for delegated power. Those values measure
-[different parts of the position and delegation model](../plugins/ve-governance/delegation.md).
+The holder receives an NFT. Read `locked(tokenId)` for the amount and start time. Compare `votingPower(tokenId)` with `adapter.getVotes(holder)` to see [how much power the position earns and how much the holder can cast](../plugins/ve-governance/delegation.md).
 
 ## 2. Cast relative weights
 
-From the self-delegated holder's wallet, submit the vote when `voter.votingActive()` is true and `voter.paused()` is false:
+Submit the vote when `voter.votingActive()` is true and `voter.paused()` is false.
 
 ```solidity
 IAddressGaugeVote.GaugeVote[] memory weights = new IAddressGaugeVote.GaugeVote[](2);
@@ -51,13 +45,11 @@ weights[1] = IAddressGaugeVote.GaugeVote({weight: 1, gauge: gaugeB});
 voter.vote(weights);
 ```
 
-This divides the holder's available delegated power approximately 75% to A and 25% to B. A later vote replaces the
-holder's previous allocation. In the standard hook-enabled setup, the allocation persists across epochs; recasting in an
-open window includes increased power.
+Gauge A receives about 75% of the votes and B receives 25%. In v1.4's default configuration, these votes carry over to the next epoch. Vote again during an open window to replace the split or include newly earned power.
 
 ## 3. Read weights for an allocation
 
-At the block selected by your allocation policy:
+Choose a block for the payout and read the gauge weights at that block.
 
 ```solidity
 uint256 bucket = voter.getWriteEpochId();
@@ -65,28 +57,21 @@ uint256 weightA = voter.epochGaugeVotes(bucket, gaugeA);
 uint256 weightB = voter.epochGaugeVotes(bucket, gaugeB);
 ```
 
-For an application or indexer, set the same historical block on all three RPC reads. This Solidity fragment reads the
-state of its execution block. The [accounting page](../plugins/ve-governance/gauge-voting.md) explains why an epoch number
-alone does not identify a frozen reward result.
+The snippet reads its execution block. In an app or indexer, pin all three RPC calls to the same block because [totals can fall after voting closes](../plugins/ve-governance/gauge-voting.md).
 
-For example, if eligible weights are 300 and 100, a policy distributing 10,000 reward tokens proportionally assigns
-7,500 and 2,500. The protocol identifies the actual recipients and publishes their amounts through its payout process.
-[Create a Merkle campaign](./distribute-tokens.md) to make such calculated allocations claimable with Capital Distributor.
+If the only eligible gauges are A with 300 votes and B with 100, a proportional split of 10,000 tokens gives A's recipients 7,500 and B's recipients 2,500. [Create a Merkle campaign](./distribute-tokens.md) with the amount owed to each address.
 
 ## 4. Begin an exit
 
-Once the position meets the minimum lock requirement, submit the approval and withdrawal request from its owner's wallet:
+Once the minimum lock period has elapsed, approve the NFT transfer and request withdrawal from the owner's wallet.
 
 ```solidity
 IERC721(escrow.lockNFT()).approve(address(escrow), tokenId);
 escrow.beginWithdrawal(tokenId);
 ```
 
-The position stops contributing power and the holder receives a queue ticket. Read `queue.queue(tokenId)` for its terms,
-`queue.calculateFee(tokenId)` for the fee, and `queue.canExit(tokenId)` for completion eligibility.
+The position stops contributing power. Read the withdrawal ticket with `queue.queue(tokenId)`, check the fee with `queue.calculateFee(tokenId)` and use `queue.canExit(tokenId)` to find out when the holder can withdraw.
 
-When eligible, the ticket holder calls `escrow.withdraw(tokenId)` to receive the underlying tokens minus the fee. They can
-instead call `escrow.cancelWithdrawalRequest(tokenId)` while the request is pending. Cancellation restores the position;
-including its restored power in gauge votes requires recasting during a voting window.
+When eligible, the ticket holder calls `escrow.withdraw(tokenId)` to receive the tokens minus the fee. To keep the position, call `escrow.cancelWithdrawalRequest(tokenId)` while the ticket is pending. Vote again during an open window to include the restored power.
 
 The [withdrawal page](../plugins/ve-governance/withdrawals.md) covers ticket-specific fees and waiting periods.

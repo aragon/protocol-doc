@@ -7,7 +7,7 @@ source: ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/src/fa
 
 # VE setup and administration
 
-`GaugeVoterSetupV1_4_0` deploys a gauge-voter proxy with six helper contracts and prepares its [OSx permissions](../../core/permissions.md). The [installation process](../../framework/plugin-setup-processor.md) applies those permissions.
+`GaugesDaoFactoryV1_4_0` creates a DAO, installs a multisig and sets up an independent voting system for each underlying token. For each token, `GaugeVoterSetupV1_4_0` deploys the voter proxy and six helpers. The [installation process](../../framework/plugin-setup-processor.md) applies their [OSx permissions](../../core/permissions.md).
 
 ## Component set
 
@@ -21,22 +21,22 @@ source: ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/src/fa
 | `LockV1_2_0` | Position NFT ownership |
 | `EscrowIVotesAdapter` | Address delegation and historical queries |
 
-The helper order is curve, queue, escrow, clock, NFT, adapter. Preparing installation does not finish the escrow's component-reference wiring; the supplied factory performs those post-installation calls.
+The setup returns the curve, queue, escrow, clock, NFT and adapter in that order. The factory then connects the escrow to those contracts. If you install through the setup directly, you must make those calls yourself.
 
-`GaugesDaoFactoryV1_4_0` creates a DAO, installs a multisig, and installs one independent VE set per configured underlying token. `getDeployment()` and `getDeploymentParameters()` record the original installation. Current proxy implementations, permissions, and mutable references can differ after DAO actions.
+Use `getDeployment()` and `getDeploymentParameters()` for the original installation. Read current implementations, permissions and references onchain to account for later DAO actions.
 
-The factory temporarily receives the permissions needed to create and install the plugins, then revokes those permissions before returning. The checked-in script sets `daoExecutor` to zero; supplying a nonzero address through a custom script grants that address additional DAO execution authority.
+The factory revokes its temporary installation permissions before returning. The deployment script sets `daoExecutor` to zero. Setting it to another address gives that address permission to execute DAO actions.
 
 ## Administrative authority
 
 The setup gives the DAO the component administration and upgrade roles. It can manage gauges, pause the voter, change the voter's adapter or hook setting, configure escrow deposits and splitting, manage NFT transfer whitelists, and configure new exit tickets. Escrow and delegation have separate pause controls.
 
-The DAO also receives the adapter's restricted token-delegation role and the queue's fee-withdrawal role. Gauge allocations do not authorize these administrative actions; the factory's multisig initially governs the DAO.
+The multisig initially governs the DAO. The DAO can also delegate individual positions through the adapter and collect fees from the queue.
 
-In the escrow, curve, queue, clock, and adapter setters reject replacement once their references are nonzero; the NFT setter can be used only once. `setVoter` remains available to the escrow administrator.
+The escrow rejects attempts to replace a nonzero curve, queue, clock or adapter address. The NFT setter can run once. The escrow administrator can change the voter with `setVoter`.
 
 ## Other configurations
 
-The [version map](./versions-and-upgrades.md) compares the retained configurations and identifies the available upgrade tooling. Use the [deployment guide](../../deployment/ve-governance.md) for the v1.4 script and verification steps.
+Use the [version map](./versions-and-upgrades.md) to compare configurations and upgrade paths. The [deployment guide](../../deployment/ve-governance.md) covers v1.4 installation and verification.
 
-For a proposal-voting integration, the adapter can provide timestamp-based voting power to a compatible plugin. The VE factory does not install that proposal-voting integration or a reward distributor.
+To use escrow power for proposals, install a voting plugin that supports the adapter's timestamp clock.

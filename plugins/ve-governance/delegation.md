@@ -7,11 +7,11 @@ source: ve-governance/src/delegation/EscrowIVotesAdapter.sol, ve-governance/src/
 
 # VE delegation
 
-`EscrowIVotesAdapter` aggregates [position power](./voting-power.md) by delegate address. A holder chooses who exercises their votes while retaining NFT ownership and withdrawal rights.
+A delegate votes with the [power of the positions](./voting-power.md) assigned to them. The holder keeps the NFTs and the right to withdraw the tokens.
 
-The normal path is `delegate(address)`: choose your own address to vote directly, another address to let it vote, or the zero address to remove delegation. Auto-delegation is enabled by default after a holder chooses a delegate. Before that choice, a new position contributes no delegated votes.
+Call `delegate(address)` with your own address to vote directly, another address to let someone else vote, or the zero address to remove delegation. Once you choose a delegate, new positions follow that choice by default.
 
-Minting, transferring, merging, splitting, and withdrawing positions update the relevant delegation accounting. Restoring or increasing delegated power does not automatically increase an existing [gauge allocation](./gauge-voting.md); the delegate includes that power by recasting during a voting window.
+`EscrowIVotesAdapter` updates delegated power when positions are minted, transferred, merged, split or withdrawn. To apply an increase to an existing [gauge vote](./gauge-voting.md), vote again during an open window.
 
 ## Queries and clock
 
@@ -23,14 +23,13 @@ Minting, transferring, merging, splitting, and withdrawing positions update the 
 | `balanceOf(account)` | Number of owned position NFTs |
 | `clock()`, `CLOCK_MODE()` | Timestamp clock and its declaration |
 
-The historical queries take timestamps. A [proposal-voting consumer](../token-voting-plugin/voting-power.md#block-based-vs-timestamp-based-tokens) must support that clock and use the adapter's vote queries for voting weight. `balanceOf` counts NFTs, and `delegateBySig` reverts.
+For [proposal voting](../token-voting-plugin/voting-power.md#block-based-vs-timestamp-based-tokens), use a plugin that reads voting power at a timestamp. Use `getPastVotes` for a voter's weight at the proposal snapshot. The adapter rejects `delegateBySig`, so holders must delegate directly.
 
 ## Selective position delegation
 
-`setDelegateAddress`, `delegate(uint256[])`, and `undelegate(uint256[])` support selective token-ID delegation. They require `DELEGATION_TOKEN_ROLE`; the token-list methods also check ownership. The v1.4 setup grants this role to the DAO, so these are not permissionless alternatives to the normal account delegation method.
+To delegate individual positions, use `setDelegateAddress`, `delegate(uint256[])` and `undelegate(uint256[])`. All three require `DELEGATION_TOKEN_ROLE`, which v1.4 grants to the DAO. The caller must own the positions passed to the token-list methods.
 
 ## Keep in mind
 
 - A holder must choose a delegate before their positions contribute delegated votes.
-- Total historical power includes undelegated positions, which affects a proposal plugin's quorum denominator.
-- Delegation gives voting authority; the holder keeps the underlying position and exit rights.
+- When calculating quorum, `getPastTotalSupply` includes power from holders who have yet to delegate.

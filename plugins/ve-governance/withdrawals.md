@@ -7,7 +7,7 @@ source: ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol, ve-governanc
 
 # VE withdrawals and exit fees
 
-A [position](./positions.md) exits in two transactions. The holder first moves its NFT into escrow custody and receives a withdrawal ticket; the ticket holder later completes withdrawal under that ticket's terms.
+To withdraw a [position](./positions.md), request an exit and collect your tokens after the waiting period. The queue issues a ticket that fixes the terms of your exit.
 
 ## Start, complete, or cancel
 
@@ -15,13 +15,13 @@ A [position](./positions.md) exits in two transactions. The holder first moves i
 2. Call `beginWithdrawal(tokenId)`. It checks the minimum lock requirement, removes the position's power, takes NFT custody, and queues the ticket for its owner.
 3. Once `canExit(tokenId)` is true, the ticket holder calls `withdraw(tokenId)`. The NFT is burned and the underlying tokens are returned minus the exit fee.
 
-The minimum lock requirement uses the recorded start plus `minLock`, rather than the deposit transaction time. Beginning withdrawal is also blocked at the creation timestamp, including when newly created tokens reach the position through a merge or split.
+The minimum lock period ends at the recorded position start plus `minLock`. The escrow also blocks withdrawal at the creation timestamp, including for newly created tokens merged or split into the position.
 
-While withdrawal is pending, the ticket holder can call `cancelWithdrawalRequest(tokenId)`. This cancels the ticket, restores the original amount and start in curve accounting, and returns the NFT. Delegation updates on return; the delegate must recast during an open window to include restored power in [gauge votes](./gauge-voting.md).
+To cancel a pending exit, call `cancelWithdrawalRequest(tokenId)` as the ticket holder. You get the NFT back with its original amount and start. Delegation updates immediately. The delegate must vote again during an open window to use the restored power in [gauge votes](./gauge-voting.md).
 
 ## Ticket terms
 
-The queue snapshots fee and waiting-period parameters into each ticket. Later administrative changes apply to subsequent tickets.
+The queue saves the waiting period and fee rules when it issues a ticket. Later changes apply to new tickets.
 
 | Fee mode | Waiting period and fee |
 |---|---|
@@ -29,8 +29,8 @@ The queue snapshots fee and waiting-period parameters into each ticket. Later ad
 | Tiered | Exit after a minimum wait; higher fee through the full cooldown boundary, lower fee afterward |
 | Dynamic | Exit after a minimum wait; fee declines linearly toward the lower rate |
 
-Rates use basis points: 100 means 1%, and 10,000 means 100%. Durations use seconds. The v1.4 setup starts in fixed-fee mode; the queue administrator can choose another mode for new tickets.
+Rates use basis points (100 means 1%) and durations use seconds. The v1.4 setup starts with a fixed fee. The queue administrator can change the mode for new tickets.
 
-Use `queue(tokenId)` for stored terms, `ticketHolder(tokenId)` for the claimant, `canExit(tokenId)` for eligibility, and `calculateFee(tokenId)` for the current fee in underlying-token units. `getTimeBasedFee(elapsed)` describes the global configuration, so it can differ from an existing ticket's fee settings.
+Read `queue(tokenId)` for the terms and `ticketHolder(tokenId)` for the claimant. Check `canExit(tokenId)` before submitting a withdrawal. Quote the fee in underlying tokens with `calculateFee(tokenId)`. The global `getTimeBasedFee(elapsed)` can use newer rules than the ticket.
 
-Exit fees accumulate in the queue. A caller with `WITHDRAW_ROLE` can collect them; they are not automatically distributed to position holders.
+A caller with `WITHDRAW_ROLE` can collect accumulated exit fees from the queue.

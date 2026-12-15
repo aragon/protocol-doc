@@ -8,30 +8,26 @@ source: https://github.com/katana-network/katana-docs/blob/7c044eb1b3bf3e97e75ec
 
 # Katana reference case
 
-Katana is a reference for adding liquid vault shares and automated voting around a VE position. Its [staking documentation](https://docs.katana.network/katana/katana-staking/) credits Aragon with building staking, voting, claiming, and automation infrastructure. This assessment follows the [published documentation snapshot](../../repositories.md#integration-documentation), reviewed on 29 October 2026. It does not establish the deployed contracts' source revisions.
+[Katana](https://docs.katana.network/katana/katana-staking/) lets KAT holders manage their own votes or have a vault vote and compound rewards for them.
 
 ## Positions and vault shares
-
-Katana describes two participation paths:
 
 | Path | What the participant holds | Who manages participation |
 |---|---|---|
 | Lock KAT directly | A non-transferable vKAT position NFT | The holder votes on gauges and claims rewards. |
 | Deposit KAT into the avKAT vault | Transferable ERC-4626 vault shares | A strategy manages the underlying vKAT position, votes, collects rewards, and compounds them. |
 
-The liquid asset is avKAT. Transferring a vault share transfers an interest in the managed position; the underlying vKAT NFT remains non-transferable. Selling shares depends on market liquidity. It is a different operation from withdrawing the underlying KAT. [Katana token overview](https://docs.katana.network/katana/how-to/kat-token-overview/).
+You can transfer or sell [avKAT shares](https://docs.katana.network/katana/how-to/kat-token-overview/) while the vault holds the underlying vKAT position.
 
-Katana also documents depositing an existing vKAT NFT into the vault with `depositTokenId(tokenId, receiver)`. Redeeming vault shares returns a vKAT position, which then follows the escrow's exit process. A protocol adopting this pattern needs to account for both vault-share redemption and escrow withdrawal. [Conversion walkthrough](https://docs.katana.network/katana/how-to/kat-convert-vkat-to-avkat/).
+If you already hold a vKAT NFT, [deposit it into the vault](https://docs.katana.network/katana/how-to/kat-convert-vkat-to-avkat/) with `depositTokenId(tokenId, receiver)`. To recover KAT, redeem your shares for a vKAT position, then withdraw through escrow. Include both steps when estimating exit time.
 
 ## Voting and reward payments
 
-Direct holders choose gauge allocations; the vault's strategy makes those choices for its managed position. Katana documents recurring voter reward claims through Merkl, with the vault handling claims and compounding for avKAT holders. Those payments are separate from recording gauge weights. [Staking and reward flow](https://docs.katana.network/katana/katana-staking/).
+Direct voters [claim rewards through Merkl](https://docs.katana.network/katana/katana-staking/). For avKAT holders, the vault claims and reinvests those rewards.
 
-## Deployment details to establish
+## Before integrating
 
-Katana publishes a [contract address table](https://docs.katana.network/katana/how-to/kat-token-overview/#contract-addresses-reference). The official RPC endpoints and explorer rejected read requests during this review, so the published addresses, contract wiring, and settings were not independently checked onchain.
+Start with Katana's [contract addresses](https://docs.katana.network/katana/how-to/kat-token-overview/#contract-addresses-reference).
 
-Before adapting the integration, resolve these specific points:
-
-- Katana's [voting tutorial](https://docs.katana.network/katana/how-to/kat-vote-on-gauges/) passes a token ID to `vote` and `reset`. This wiki's v1.4 [address voter](./gauge-voting.md) uses address-based calls. Obtain the deployed voter's verified ABI and implementation before selecting either interface.
-- Read the deployed vault's redemption behavior and the escrow queue's current withdrawal terms before presenting an exit estimate. Share transferability alone does not guarantee immediate redemption into KAT.
+- Katana's [voting tutorial](https://docs.katana.network/katana/how-to/kat-vote-on-gauges/) passes a token ID to `vote` and `reset`. The v1.4 [address voter](./gauge-voting.md) identifies voters by address. Choose the calls that match the deployed voter's ABI.
+- Read the vault's redemption terms and the escrow queue's current fees and waiting periods before quoting an exit.

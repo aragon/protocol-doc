@@ -50,23 +50,23 @@ Token-weighted voting where power comes from tokens you *lock* into escrow (cust
 
 ## VE Governance
 
-Lock tokens, delegate voting power, and assign relative weights to registered gauges:
+Token holders lock tokens and vote on how to divide a budget.
 
-- [VE Governance](./ve-governance.md) introduces the system and its role in resource allocation.
+- [VE Governance](./ve-governance.md) explains how votes guide allocations.
 - [Positions](./ve-governance/positions.md), [voting power](./ve-governance/voting-power.md), and [delegation](./ve-governance/delegation.md) explain how holders obtain and exercise votes.
-- [Gauge results](./ve-governance/gauge-voting.md) covers the voting window, accounting modes, and reward snapshots.
-- [Withdrawals](./ve-governance/withdrawals.md) covers tickets, waiting periods, and fees.
-- [Setup and administration](./ve-governance/setup.md) identifies the v1.4 component set and permissions.
-- [Client examples](./ve-governance/clients.md) compares publicly documented integrations; the [Katana reference case](./ve-governance/katana.md) examines its position, vault, and reward flows.
+- [Reading gauge results](./ve-governance/gauge-voting.md) shows when to vote and how to take a reward snapshot.
+- [Withdrawing a position](./ve-governance/withdrawals.md) explains when holders can exit and how much they pay.
+- [Setup and administration](./ve-governance/setup.md) lists the v1.4 contracts and their permissions.
+- [Client examples](./ve-governance/clients.md) include [Katana's managed voting vault](./ve-governance/katana.md) and [Bedrock's seasonal resets](./ve-governance/bedrock.md).
 
 ## Capital Distributor
 
-Make calculated token entitlements claimable from a DAO treasury:
+Recipients claim tokens, vault shares or VE positions from a DAO treasury.
 
-- [Capital Distributor](./capital-distributor.md) introduces campaigns and the payout flow.
-- [Campaigns and claims](./capital-distributor/campaigns.md) covers timing, cumulative amounts, fees, and redirection.
-- [Merkle allocations](./capital-distributor/merkle-allocations.md) specifies proof encoding and root updates.
-- [Payout actions](./capital-distributor/payouts.md) covers direct transfers, vault deposits, VE locks, funding, and execution authorization.
+- [Capital Distributor](./capital-distributor.md) explains how the DAO pays a claim.
+- [The campaign lifecycle](./capital-distributor/campaigns.md) explains timing, cumulative amounts, fees and redirection.
+- [The Merkle allocation guide](./capital-distributor/merkle-allocations.md) shows how to encode proofs and update a root.
+- [The payout reference](./capital-distributor/payouts.md) lists the calls the DAO must authorize for each payout.
 - [Setup and administration](./capital-distributor/setup.md) explains installation permissions and the registries.
 
 ## Capital Tree

@@ -7,20 +7,20 @@ source: osx-capital-distributor/src/payoutActionEncoders/VotingEscrowLockPayoutA
 
 # Turn a Distributor claim into a VE position
 
-Use [`VotingEscrowLockPayoutActionEncoder`](https://github.com/aragon/osx-capital-distributor/blob/development/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol) when the recipient should receive a [VE position NFT](../plugins/ve-governance/positions.md) instead of liquid tokens or vault shares. For a new claim of 1,000 tokens with a 2.5% strategy fee, the DAO locks 975 tokens for the recipient and transfers 25 to the fee recipient. The claim consumes the full 1,000.
+A recipient can claim tokens directly into voting escrow. The DAO deposits the tokens and the recipient receives a [VE position NFT](../plugins/ve-governance/positions.md). On a 1,000-token claim with a 2.5% fee, the DAO locks 975 and pays 25 to the fee recipient.
 
-Start with the [Merkle campaign walkthrough](./distribute-tokens.md). Keep its allocations, proofs and strategy. Replace the direct payout configuration and authorizations with the steps below. The snippets run inside a Foundry test in the [Distributor checkout](https://github.com/aragon/osx-capital-distributor/tree/development). Use the walkthrough’s imports in a test directly under `tests/` and add the encoder import.
+Start with the allocations, proofs and strategy from the [Merkle campaign](./distribute-tokens.md). Use [`VotingEscrowLockPayoutActionEncoder`](https://github.com/aragon/osx-capital-distributor/blob/development/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol) for the payout. In a Foundry test directly under `tests/` in the [Distributor checkout](https://github.com/aragon/osx-capital-distributor/tree/development), keep the original imports and add the encoder.
 
 ```solidity
 import {VotingEscrowLockPayoutActionEncoder} from
     "../src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol";
 ```
 
-Bind `distributor` to the installed `CapitalDistributorPlugin`, `dao` to its DAO, and `condition` to installation helper 0. Use an `address escrow` for the v1.4 voting escrow. Verify that its `token()` equals `address(token)`, the DAO holds the gross allocation, and the net amount meets `minDeposit()`. A contract recipient must accept the NFT.
+Use the installed `distributor` and its `dao`. Set `condition` to helper `0` from installation. Set `escrow` to the v1.4 escrow address. Check that `token()` matches `address(token)`, the DAO holds the gross amount and the net deposit meets `minDeposit()`. Contract recipients must accept the NFT.
 
 ## 1. Register the encoder
 
-The standard [deployment script](../deployment/capital-distributor.md) registers the vault encoder. A VE campaign needs a separate entry in the same action encoder factory. This example uses a fresh ID. If the factory already has a VE entry, read `registeredTypes(id)` and verify the implementation before reusing it.
+The [deployment script](../deployment/capital-distributor.md) registers a vault encoder. Register the VE encoder separately under an unused ID. Anyone can register an ID, and the mapping is permanent. Before reusing an existing entry, check its implementation with `registeredTypes(id)`.
 
 ```solidity
 bytes32 encoderId = bytes32("ve-lock");
@@ -31,11 +31,11 @@ distributor.actionEncoderFactory().registerActionEncoder(
 );
 ```
 
-Registration is permissionless and IDs cannot be replaced. The [encoder source at the assessed revision](https://github.com/aragon/osx-capital-distributor/blob/6a40cfb3bc7aa467eacad17a4a7fb0daf998c0d2/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol) matches the file named in [Halborn's encoder report](https://github.com/aragon/osx-capital-distributor/blob/4300812ceb7ca192e2c0a30d377155b08c92f47d/audits/VotingEscrowLockPayoutActionEncoder%20Contract%20_%20SSC.pdf). That review covers the encoder only.
-
 ## 2. Authorize the calls and create the campaign
 
-Use `strategy` and `settings` from the walkthrough. Set `hasFee` from the registered strategy's fee terms. The DAO must approve the escrow on the token and call `createLockFor` on the escrow. A fee adds a token transfer. In a live DAO, submit these calls through governance. Here `vm.startPrank` simulates the DAO.
+Reuse `strategy` and `settings` from the Merkle campaign. Set `hasFee` from the strategy's fee terms. Authorize the token approval, the escrow deposit and any fee transfer.
+
+The test uses `vm.startPrank` to simulate calls from the DAO. Submit the same calls through governance in a live deployment.
 
 ```solidity
 uint256 id;
@@ -66,7 +66,7 @@ VotingEscrowLockPayoutActionEncoder encoder = VotingEscrowLockPayoutActionEncode
 assertEq(encoder.campaignVotingEscrow(id), escrow);
 ```
 
-Check the campaign's encoder instance after creation. Its owner or DAO can call `setupCampaign` again to change the escrow for future claims. Recheck the asset and [execution permissions](../plugins/capital-distributor/payouts.md#execution-authorization) if the target changes.
+The owner or DAO can change a campaign's escrow with `setupCampaign`. If the address changes, verify the asset and [execution permissions](../plugins/capital-distributor/payouts.md#execution-authorization) again.
 
 ## 3. Claim and verify ownership
 
@@ -80,10 +80,14 @@ uint256 netAmount = distributor.claimCampaignPayout(
 assertEq(distributor.getClaimedAmount(id, recipient), totalEntitlement);
 ```
 
-The DAO approves exactly `netAmount`, then calls `createLockFor(netAmount, recipient)`. The escrow pulls the tokens from the DAO. Verify the new ID in `ownedTokens(recipient)`, the amount in `locked(tokenId)`, and the NFT's `ownerOf(tokenId)`. A later positive claim creates another position. If the lock reverts, the approval and claim record roll back together.
+The DAO approves `netAmount` and calls `createLockFor(netAmount, recipient)`. The escrow pulls the tokens from the DAO and mints a new NFT for each successful claim. If the lock reverts, the approval and claim record roll back together.
+
+Find the new ID in `ownedTokens(recipient)`. Check the deposit with `locked(tokenId)` and confirm ownership with `ownerOf(tokenId)` on the NFT contract.
 
 ## Who can submit the claim?
 
-The encoder compares the transaction caller with the **payout address**. Self-claims work by default. For a relayer, the DAO or encoder owner calls `encoder.setAllowedDelegate(relayer, true)` on the campaign instance. Check `encoder.canDelegate(relayer)` before submitting. This permission applies to every campaign sharing that instance. Allowing `encoder.ANY_ADDR()` opens submission to everyone.
+By default, the caller must be the **payout address**. To allow a relayer, the DAO or encoder owner calls `encoder.setAllowedDelegate(relayer, true)` on the campaign instance. Verify with `encoder.canDelegate(relayer)`.
 
-With `claimCampaignPayoutToAddress`, the proof still belongs to the caller. If the destination differs, the caller also needs the encoder's delegate permission. This permission concerns claim submission only. [VE vote delegation](../plugins/ve-governance/delegation.md) is a separate decision.
+The permission covers every campaign sharing that instance. Allowing `encoder.ANY_ADDR()` opens submission to everyone.
+
+When you use `claimCampaignPayoutToAddress`, submit your own proof. Sending the payout to another address also requires permission on the encoder. The NFT holder chooses [who can vote](../plugins/ve-governance/delegation.md) separately.

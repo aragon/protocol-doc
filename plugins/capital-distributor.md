@@ -7,23 +7,23 @@ source: osx-capital-distributor/src/CapitalDistributorPlugin.sol, osx-capital-di
 
 # Capital Distributor
 
-Capital Distributor makes allocated ERC-20 tokens claimable from an OSx DAO treasury. The DAO creates a campaign with an allocation strategy, a payout token, and optional payout actions. Recipients then claim under that campaign's rules.
+Capital Distributor lets people claim ERC-20 tokens from a DAO treasury. Use it for airdrops, grants or rewards based on [VE gauge results](./ve-governance/gauge-voting.md).
 
-It suits airdrops, grants, rewards, or allocations calculated from [VE gauge results](./ve-governance/gauge-voting.md). Your protocol calculates the entitlements, supplies funds, publishes any proofs, and decides who receives each allocation.
+Each distribution is a campaign. You choose who can claim, how much each person can receive and how the DAO pays them.
 
 ## The claim path
 
-1. A [campaign](./capital-distributor/campaigns.md) selects an allocation strategy and payout path.
-2. The strategy reports the recipient's total entitlement. The included [Merkle strategy](./capital-distributor/merkle-allocations.md) verifies it against a root.
-3. The plugin subtracts previous claims and any strategy fee, then records the claimed total.
-4. The [DAO executes the payout](./capital-distributor/payouts.md), transferring tokens directly, depositing them in a vault, or creating a VE position.
+1. The DAO creates a [campaign](./capital-distributor/campaigns.md) and chooses a strategy to calculate each recipient's allocation.
+2. The recipient submits a claim. For a [Merkle campaign](./capital-distributor/merkle-allocations.md), a proof verifies their address and total allocation against the published root.
+3. The plugin subtracts previous claims, deducts any fee from the balance and records the claim.
+4. The [DAO pays the recipient](./capital-distributor/payouts.md) in tokens, vault shares or a VE position NFT.
 
-The encoder builds actions; the DAO executes them. A reverting execution rolls back the claim record and payments together.
+For vault deposits and VE locks, an encoder builds the calls the DAO executes. If a call reverts, the entire claim rolls back.
 
 ## Funding and control
 
-Campaign creation records configuration without transferring tokens or reserving a budget. Campaigns share the DAO treasury, and claims depend on its available balance and execution permissions.
+Campaigns share the DAO treasury. Other spending can leave too few tokens for outstanding claims, so track the balance against the total still owed.
 
-[Installation](./capital-distributor/setup.md) creates an execution condition with no allowed calls. The DAO must authorize each token, vault, or escrow call used by its campaigns. A valid Merkle proof alone does not make a payout executable.
+After [installation](./capital-distributor/setup.md), the DAO must authorize the [calls each payout requires](./capital-distributor/payouts.md#execution-authorization). Until then, even a valid claim will revert.
 
-The [walkthrough](../guides/distribute-tokens.md) creates a Merkle campaign, prepares its payout authorization, and submits a claim. To mint a position NFT for each recipient, follow [Turn a Distributor claim into a VE position](../guides/distribute-ve-locks.md).
+Start with [a Merkle campaign](../guides/distribute-tokens.md) or [issue a VE position for each claim](../guides/distribute-ve-locks.md).
