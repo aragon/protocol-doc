@@ -1,11 +1,11 @@
 ---
 type: concept
-title: Distributor payout actions
+title: Payouts
 tags: [permissions, security]
 source: osx-capital-distributor/src/CapitalDistributorPlugin.sol, osx-capital-distributor/src/payoutActionEncoders/VaultDepositPayoutActionEncoder.sol, osx-capital-distributor/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol
 ---
 
-# Distributor payout actions
+# Payouts
 
 The [Distributor](../capital-distributor.md) builds a token transfer for a direct payment. For a vault deposit or VE lock, an encoder builds the calls that approve and deposit the tokens. The [DAO](../../core/execution.md) executes all calls together. If one reverts, the claim rolls back.
 

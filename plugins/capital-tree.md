@@ -7,6 +7,8 @@ source: capital-tree/src/CapitalTreePlugin.sol, capital-tree/src/lib/types.sol, 
 
 # Capital Tree
 
+> We recommend Capital Tree over the legacy Capital Distributor for new automated capital flows. [Compare the two plugins](./capital-tree/comparison.md).
+
 Capital Tree is an [OSx plugin](../framework/plugins.md) for recurring capital flows. Each tree combines a budget, nodes with actions, and optional splitters to define where capital goes.
 
 **Funds are held by the [`DAO.sol`](../core/dao.md) contract, which executes the calls.** Budgets determine how much is available; node actions build calls and check their results. The Capital Tree plugin coordinates the flow, asking `DAO.sol` to execute those calls using its funds and authority. See [OSx actions and execution](../core/execution.md) for the underlying mechanism.

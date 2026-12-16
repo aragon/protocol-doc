@@ -1,10 +1,10 @@
 ---
 type: reference
-title: VE versions and upgrades
+title: Versions and Upgrades
 source: ve-governance/src/setup/GaugeVoterSetup.sol, ve-governance/src/setup/GaugeVoterSetup_v1_1_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_2_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_3_0.sol, ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/src/setup/GaugeVoterSetupSeason.sol, ve-governance/src/factory/upgrades/UpgradeFactory_v1_0_0__v1_2_0.sol, ve-governance/src/factory/upgrades/UpgradeFactory_v1_0_0__v1_3_0.sol, ve-governance/src/factory/upgrades/UpgradeFactory_v1_0_0__Season.sol, ve-governance/src/escrow/VotingEscrowIncreasing.sol, ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol, ve-governance/src/curve/QuadraticIncreasingCurve.sol, ve-governance/src/curve/LinearIncreasingCurveNoSupply.sol, ve-governance/audits/AUDIT_3.md, ve-governance/audits/AUDIT_4.md
 ---
 
-# VE versions and upgrades
+# Versions and Upgrades
 
 To identify a VE deployment, start with the setup that installed it. The setup selects the contracts and the factory connects them.
 

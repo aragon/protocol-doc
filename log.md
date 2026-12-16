@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-16
+
+- Reworked the VE guide around running a gauge vote and the Distributor examples around verifying payouts.
+
+- Compared Capital Tree and Capital Distributor, put setup first in the VE and Distributor references and illustrated voting power and exit fees.
+
 ## 2026-12-15
 
 - Edited the VE Governance and Capital Distributor guides and references for clarity.

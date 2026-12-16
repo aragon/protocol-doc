@@ -1,77 +1,84 @@
 ---
 type: guide
-title: Lock, delegate, and vote with VE
-source: ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol, ve-governance/src/delegation/EscrowIVotesAdapter.sol, ve-governance/src/voting/AddressGaugeVoter.sol, ve-governance/src/voting/IAddressGaugeVoter.sol, ve-governance/src/queue/DynamicExitQueue.sol
+title: Configure and Run a Gauge Vote
+tags: [governance, voting]
+source: ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/src/voting/AddressGaugeVoter.sol, ve-governance/src/clock/Clock_v1_2_0.sol, ve-governance/test/v1_4_0/base/EscrowBase.sol, ve-governance/test/v1_4_0/integration/votingWithDelegations/Voting.sol
 ---
 
-# Lock, delegate, and vote with VE
+# Configure and Run a Gauge Vote
 
-Lock tokens, vote for two gauges and withdraw your deposit using [VE v1.4](../plugins/ve-governance/setup.md). The [VE repository](https://github.com/aragon/ve-governance) covers the build and import paths.
+Suppose your DAO has 10,000 tokens to divide between two projects. Give each project a gauge, test how the voter counts votes and use the results to calculate each project's share.
 
-Use `escrow`, `adapter`, `voter` and `queue` from the same deployment. Choose two active gauges. Set `amount` to at least `minDeposit()` and fund `holder` with that amount.
+## 1. Set the rules for the round
 
-Send the calls from the holder's wallet. If you route them through a contract, the VE contracts see that contract as the caller.
+Start with an [installed VE voting system](../plugins/ve-governance/setup.md). Confirm the staking token, [voting power curve](../plugins/ve-governance/voting-power.md) and delegation adapter. The example uses the default setup, where delegates vote with their current power and votes carry over between epochs.
 
-```solidity
-import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
-import {VotingEscrowV1_2_0} from "@escrow/VotingEscrowIncreasing_v1_2_0.sol";
-import {EscrowIVotesAdapter} from "@delegation/EscrowIVotesAdapter.sol";
-import {AddressGaugeVoter} from "@voting/AddressGaugeVoter.sol";
-import {IAddressGaugeVote} from "@voting/IAddressGaugeVoter.sol";
-import {DynamicExitQueue} from "@queue/DynamicExitQueue.sol";
-```
+The [clock sets the voting window](../plugins/ve-governance/gauge-voting.md#the-voting-window). Publish the opening and closing times, eligible gauges and how you will select the block for measuring votes. For this round, count only the two project gauges and use the last block before voting closes. If neither receives votes, keep the budget in the treasury.
 
-## 1. Deposit and choose a delegate
+## 2. Register the gauges
 
-Approve the deposit, create the position and delegate to yourself to vote directly.
+The DAO receives `GAUGE_ADMIN_ROLE` on the voter at installation. Include one call to `createGauge(projectAddress, metadataURI)` per project in a [DAO proposal](./create-vote-execute.md). Use a unique, nonzero address for each gauge and publish metadata that identifies the project.
+
+New gauges are active immediately. For a returning project, check `gaugeExists` and `isActive` and use `activateGauge` to restore an inactive gauge. If the voter starts paused, include `unpause()` after registration. Confirm that both gauges are active and the voter is unpaused before announcing the round.
+
+## 3. Test the vote in Foundry
+
+In the [VE repository](https://github.com/aragon/ve-governance), save this test as `test/v1_4_0/GaugeRound.t.sol`. The test fixture installs the contracts and grants the test contract permission to register gauges. One test account supplies all the votes so you can check the split directly.
 
 ```solidity
-IERC20(escrow.token()).approve(address(escrow), amount);
-uint256 tokenId = escrow.createLock(amount);
-adapter.delegate(holder);
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.17;
+
+import {EscrowBase} from "./base/EscrowBase.sol";
+import {IGaugeVote} from "./versions.sol";
+
+contract GaugeRoundTest is EscrowBase {
+    function test_GaugeRound() public {
+        address projectA = makeAddr("Project A");
+        address projectB = makeAddr("Project B");
+        voter.createGauge(projectA, "ipfs://project-a");
+        voter.createGauge(projectB, "ipfs://project-b");
+        assertTrue(voter.isActive(projectA) && voter.isActive(projectB));
+
+        mintAndApproveEscrow(100 ether);
+        escrow.createLock(100 ether);
+        ivotesAdapter.delegate(address(this));
+
+        vm.warp(voter.epochVoteStart());
+        assertTrue(voter.votingActive() && !voter.paused());
+        uint256 power = ivotesAdapter.getVotes(address(this));
+        assertGt(power, 0);
+
+        IGaugeVote.GaugeVote[] memory weights = new IGaugeVote.GaugeVote[](2);
+        weights[0] = IGaugeVote.GaugeVote({gauge: projectA, weight: 3});
+        weights[1] = IGaugeVote.GaugeVote({gauge: projectB, weight: 1});
+        voter.vote(weights);
+
+        uint256 id = voter.getWriteEpochId();
+        assertEq(voter.epochGaugeVotes(id, projectA), power * 3 / 4);
+        assertEq(voter.epochGaugeVotes(id, projectB), power / 4);
+    }
+}
 ```
 
-The holder receives an NFT. Read `locked(tokenId)` for the amount and start time. Compare `votingPower(tokenId)` with `adapter.getVotes(holder)` to see [how much power the position earns and how much the holder can cast](../plugins/ve-governance/delegation.md).
+Run the test from the repository root.
 
-## 2. Cast relative weights
+```sh
+forge test --match-contract GaugeRoundTest
+```
 
-Submit the vote when `voter.votingActive()` is true and `voter.paused()` is false.
+The test checks each gauge against the delegate's power at the time of the vote. Solidity rounds each share down to the nearest whole unit of voting power.
+
+## 4. Calculate the allocations
+
+Once the selected block is final, record its number and hash. Pin all three reads below to that block. A later withdrawal can [reduce the totals](../plugins/ve-governance/gauge-voting.md#read-gauge-results) even after voting closes.
 
 ```solidity
-IAddressGaugeVote.GaugeVote[] memory weights = new IAddressGaugeVote.GaugeVote[](2);
-weights[0] = IAddressGaugeVote.GaugeVote({weight: 3, gauge: gaugeA});
-weights[1] = IAddressGaugeVote.GaugeVote({weight: 1, gauge: gaugeB});
-voter.vote(weights);
+uint256 id = voter.getWriteEpochId();
+uint256 weightA = voter.epochGaugeVotes(id, projectA);
+uint256 weightB = voter.epochGaugeVotes(id, projectB);
 ```
 
-Gauge A receives about 75% of the votes and B receives 25%. In v1.4's default configuration, these votes carry over to the next epoch. Vote again during an open window to replace the split or include newly earned power.
+If the combined weight is positive, multiply the budget by each project’s weight and divide by the combined weight. If the results are 300 and 100, project A receives 7,500 tokens and project B receives 2,500. Calculate in the token's smallest units and leave any rounding remainder in the treasury.
 
-## 3. Read weights for an allocation
-
-Choose a block for the payout and read the gauge weights at that block.
-
-```solidity
-uint256 bucket = voter.getWriteEpochId();
-uint256 weightA = voter.epochGaugeVotes(bucket, gaugeA);
-uint256 weightB = voter.epochGaugeVotes(bucket, gaugeB);
-```
-
-The snippet reads its execution block. In an app or indexer, pin all three RPC calls to the same block because [totals can fall after voting closes](../plugins/ve-governance/gauge-voting.md).
-
-If the only eligible gauges are A with 300 votes and B with 100, a proportional split of 10,000 tokens gives A's recipients 7,500 and B's recipients 2,500. [Create a Merkle campaign](./distribute-tokens.md) with the amount owed to each address.
-
-## 4. Begin an exit
-
-Once the minimum lock period has elapsed, approve the NFT transfer and request withdrawal from the owner's wallet.
-
-```solidity
-IERC721(escrow.lockNFT()).approve(address(escrow), tokenId);
-escrow.beginWithdrawal(tokenId);
-```
-
-The position stops contributing power. Read the withdrawal ticket with `queue.queue(tokenId)`, check the fee with `queue.calculateFee(tokenId)` and use `queue.canExit(tokenId)` to find out when the holder can withdraw.
-
-When eligible, the ticket holder calls `escrow.withdraw(tokenId)` to receive the tokens minus the fee. To keep the position, call `escrow.cancelWithdrawalRequest(tokenId)` while the ticket is pending. Vote again during an open window to include the restored power.
-
-The [withdrawal page](../plugins/ve-governance/withdrawals.md) covers ticket-specific fees and waiting periods.
+Publish the block, gauge addresses, weights and amounts so others can reproduce the calculation. The DAO can then [distribute the funds](../plugins/ve-governance.md#from-votes-to-payouts).

@@ -1,11 +1,11 @@
 ---
 type: concept
-title: Merkle allocations
+title: Merkle Allocations
 tags: [governance]
 source: osx-capital-distributor/src/allocatorStrategies/MerkleDistributorStrategy.sol, osx-capital-distributor/src/allocatorStrategies/AllocatorStrategyBase.sol
 ---
 
-# Merkle allocations
+# Merkle Allocations
 
 A Merkle root lets the DAO publish one value onchain for a whole recipient list. To claim, a recipient supplies a proof that their address and total allocation appear on that list. `MerkleDistributorStrategy` verifies the proof against the [campaign's](./campaigns.md) root.
 

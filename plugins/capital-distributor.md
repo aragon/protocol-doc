@@ -7,6 +7,8 @@ source: osx-capital-distributor/src/CapitalDistributorPlugin.sol, osx-capital-di
 
 # Capital Distributor
 
+> We recommend Capital Tree over the legacy Capital Distributor for new automated capital flows. [Compare the two plugins](./capital-tree/comparison.md).
+
 Capital Distributor lets people claim ERC-20 tokens from a DAO treasury. Use it for airdrops, grants or rewards based on [VE gauge results](./ve-governance/gauge-voting.md).
 
 Each distribution is a campaign. You choose who can claim, how much each person can receive and how the DAO pays them.

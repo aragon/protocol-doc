@@ -1,11 +1,11 @@
 ---
 type: guide
-title: Turn a Distributor claim into a VE position
+title: Turn a Distributor Claim into a VE Position
 tags: [governance, permissions]
 source: osx-capital-distributor/src/payoutActionEncoders/VotingEscrowLockPayoutActionEncoder.sol, osx-capital-distributor/src/CapitalDistributorPlugin.sol, osx-capital-distributor/src/factories/ActionEncoderFactory.sol, ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol
 ---
 
-# Turn a Distributor claim into a VE position
+# Turn a Distributor Claim into a VE Position
 
 A recipient can claim tokens directly into voting escrow. The DAO deposits the tokens and the recipient receives a [VE position NFT](../plugins/ve-governance/positions.md). On a 1,000-token claim with a 2.5% fee, the DAO locks 975 and pays 25 to the fee recipient.
 
@@ -68,7 +68,7 @@ assertEq(encoder.campaignVotingEscrow(id), escrow);
 
 The owner or DAO can change a campaign's escrow with `setupCampaign`. If the address changes, verify the asset and [execution permissions](../plugins/capital-distributor/payouts.md#execution-authorization) again.
 
-## 3. Claim and verify ownership
+## 3. Verify the payout and NFT ownership
 
 Use the recipient's proof and cumulative entitlement. The final argument is empty because the encoder reads the escrow from campaign storage.
 
@@ -90,4 +90,4 @@ By default, the caller must be the **payout address**. To allow a relayer, the D
 
 The permission covers every campaign sharing that instance. Allowing `encoder.ANY_ADDR()` opens submission to everyone.
 
-When you use `claimCampaignPayoutToAddress`, submit your own proof. Sending the payout to another address also requires permission on the encoder. The NFT holder chooses [who can vote](../plugins/ve-governance/delegation.md) separately.
+For `claimCampaignPayoutToAddress`, the proof must cover the caller’s allocation. Redirecting the payout to a different address also requires permission on the encoder. The NFT holder chooses [who can vote](../plugins/ve-governance/delegation.md) separately.

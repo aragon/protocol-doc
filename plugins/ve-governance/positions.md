@@ -1,21 +1,30 @@
 ---
 type: concept
-title: VE positions and ownership
+title: Positions
 tags: [governance, voting]
 source: ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol, ve-governance/src/lock/Lock_v1_2_0.sol
 ---
 
-# VE positions and ownership
+# Positions
 
-When you deposit tokens, the escrow records the amount and start time under a new token ID. The owner of the corresponding `LockV1_2_0` NFT controls withdrawal.
+Each deposit creates a position with its own amount, start time and NFT. The NFT owner controls [withdrawal](./withdrawals.md) and can [delegate voting power](./delegation.md) while retaining ownership.
 
 ## Creating a position
 
-The underlying token must have 18 decimals. A deposit must meet `minDeposit()` and increase the escrow's balance by exactly the requested amount, which excludes fee-on-transfer deposits.
+The escrow accepts an 18-decimal token. It checks that each deposit meets `minDeposit()` and increases its balance by the exact amount requested. Tokens that charge a transfer fee can fail this check.
 
-Use `createLock(amount)` for your own position or `createLockFor(amount, recipient)` to mint the NFT to someone else. Both pull tokens from the caller. A contract recipient must accept a safe ERC-721 mint.
+Both creation methods pull tokens from the caller. Choose the method according to who should own the position.
 
-Each deposit creates a separate position. The [curve](./voting-power.md) uses its recorded start to calculate voting power. To combine deposits, check the merge rules below.
+| Escrow call | NFT owner |
+|---|---|
+| `createLock(amount)` | Caller |
+| `createLockFor(amount, recipient)` | Recipient |
+
+For example, a DAO issuing positions to grant recipients uses `createLockFor` so each recipient controls their own exit. A contract receiving a position must accept a safe ERC-721 mint.
+
+## Reading a position
+
+Use the token ID to match the escrow record to its owner. The [voting power curve](./voting-power.md) uses the recorded start to calculate the position’s age.
 
 | Query | Meaning |
 |---|---|
@@ -24,16 +33,10 @@ Each deposit creates a separate position. The [curve](./voting-power.md) uses it
 | `votingPower(tokenId)` | Current power of one position |
 | NFT's `ownerOf(tokenId)` | Current owner |
 
-A holder can [delegate the votes](./delegation.md) while keeping the NFT and withdrawal rights.
-
 ## Transfers, merges, and splits
 
-By default, holders can transfer NFTs to and from escrow. Other transfers require a whitelisted sender or recipient, or globally enabled transfers. A transfer updates delegation for both owners.
+By default, transfers are limited to movements into and out of escrow. The DAO can allow transfers involving a specific address with `setWhitelisted(account, true)` on the NFT contract or allow all transfers with `enableTransfers()`. A transfer updates delegation for both owners.
 
-**Merge.** Both positions must have the same owner, and the caller needs approval for both. Their starts must match unless both have reached the curve's maturity threshold.
+A merge requires the same owner and approval for both positions. Their recorded starts must match unless both positions have reached the curve’s maturity threshold. The surviving position keeps its start time.
 
-**Split.** The owner must be on the split whitelist unless splitting is enabled globally. Each resulting position must meet the minimum deposit.
-
-Both operations update delegated voting power.
-
-To recover the underlying tokens, [request a withdrawal](./withdrawals.md).
+The DAO can enable splitting for an owner with `setEnableSplit(owner, true)` on the escrow or for everyone with `enableSplit()`. Each resulting position must meet the minimum deposit. After a merge or split, refresh the owner's position IDs and delegated voting power.

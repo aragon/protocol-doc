@@ -1,11 +1,11 @@
 ---
 type: concept
-title: Distributor setup and administration
+title: Setup and Permissions
 tags: [permissions, upgradeability]
 source: osx-capital-distributor/src/CapitalDistributorPluginSetup.sol, osx-capital-distributor/src/factories/AllocatorStrategyFactory.sol, osx-capital-distributor/src/factories/ActionEncoderFactory.sol, osx-capital-distributor/src/factories/FactoryBase.sol, osx-capital-distributor/src/allocatorStrategies/AllocatorStrategyBase.sol, osx-capital-distributor/src/payoutActionEncoders/PayoutActionEncoderBase.sol
 ---
 
-# Distributor setup and administration
+# Setup and Permissions
 
 Installing Distributor gives the DAO an upgradeable plugin and a helper that limits which calls the plugin can ask the DAO to execute. Supply two factories, one for allocation strategies and one for payout encoders.
 

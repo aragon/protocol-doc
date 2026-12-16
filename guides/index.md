@@ -23,9 +23,9 @@ Follow the reading order below, with links to the concepts each guide uses.
 
 ## Allocate and distribute resources
 
-- [Lock, delegate, and vote with VE](./use-ve-governance.md). Cast a vote, read the results at a chosen block and withdraw your tokens.
-- [Distribute tokens through a Merkle campaign](./distribute-tokens.md). Turn a recipient list into a campaign, authorize transfers and claim tokens.
-- [Turn a Distributor claim into a VE position](./distribute-ve-locks.md). Register the encoder and authorize the DAO to lock each payout.
+- [Configure and Run a Gauge Vote](./use-ve-governance.md). Register gauges, test the vote and divide a DAO budget between projects.
+- [Distribute Tokens Through a Merkle Campaign](./distribute-tokens.md). Create a campaign, authorize transfers and verify a test payout.
+- [Turn a Distributor Claim into a VE Position](./distribute-ve-locks.md). Register the encoder and authorize the DAO to lock each payout.
 
 Use the build instructions in each component's README to run its Solidity examples.
 

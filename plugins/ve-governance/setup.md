@@ -1,11 +1,11 @@
 ---
 type: concept
-title: VE setup and administration
+title: Setup and Permissions
 tags: [governance, permissions, upgradeability]
 source: ve-governance/src/setup/GaugeVoterSetup_v1_4_0.sol, ve-governance/src/factory/GaugesDaoFactory_v1_4_0.sol, ve-governance/src/escrow/VotingEscrowIncreasing_v1_2_0.sol, ve-governance/script/deploy/DeployGauges_v1_4_0.s.sol
 ---
 
-# VE setup and administration
+# Setup and Permissions
 
 `GaugesDaoFactoryV1_4_0` creates a DAO, installs a multisig and sets up an independent voting system for each underlying token. For each token, `GaugeVoterSetupV1_4_0` deploys the voter proxy and six helpers. The [installation process](../../framework/plugin-setup-processor.md) applies their [OSx permissions](../../core/permissions.md).
 
@@ -39,4 +39,4 @@ The escrow rejects attempts to replace a nonzero curve, queue, clock or adapter 
 
 Use the [version map](./versions-and-upgrades.md) to compare configurations and upgrade paths. The [deployment guide](https://github.com/aragon/ve-governance/blob/develop/README.md#deployment-configuration) covers v1.4 installation and verification.
 
-To use escrow power for proposals, install a voting plugin that supports the adapter's timestamp clock.
+To use escrow power for proposals, [connect the adapter to Token Voting](./delegation.md#token-voting).

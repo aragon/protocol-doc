@@ -2,7 +2,7 @@
 
 A `DAO.sol` contract installs plugins through the [plugin framework](../framework/index.md). Proposal-based governance plugins share [common building blocks](../common/index.md), including the [proposal lifecycle](../common/proposal.md) and [membership model](../common/membership.md).
 
-VE Governance records gauge allocations, Capital Distributor pays eligible claims from the DAO treasury, and Capital Tree automates recurring capital flows.
+VE Governance records gauge allocations. Capital Tree automates recurring capital flows. Capital Distributor manages claims against a DAO treasury.
 
 **Exact signatures for the proposal-governance plugins:** the generated ABI references include their public functions, events, errors and constants with NatSpec: [token voting](../abi/token-voting-plugin/index.md), [multisig](../abi/multisig-plugin/index.md), [admin](../abi/admin-plugin/index.md), [SPP](../abi/staged-proposal-processor-plugin/index.md), [lock to vote](../abi/lock-to-vote-plugin/index.md).
 
@@ -50,23 +50,14 @@ Token-weighted voting where power comes from tokens you *lock* into escrow (cust
 
 ## VE Governance
 
-Token holders lock tokens and vote on how to divide a budget.
-
-- [VE Governance](./ve-governance.md) explains how votes guide allocations.
-- [Positions](./ve-governance/positions.md), [voting power](./ve-governance/voting-power.md), and [delegation](./ve-governance/delegation.md) explain how holders obtain and exercise votes.
-- [Reading gauge results](./ve-governance/gauge-voting.md) shows when to vote and how to take a reward snapshot.
-- [Withdrawing a position](./ve-governance/withdrawals.md) explains when holders can exit and how much they pay.
-- [Setup and administration](./ve-governance/setup.md) lists the v1.4 contracts and their permissions.
-
-## Capital Distributor
-
-Recipients claim tokens, vault shares or VE positions from a DAO treasury.
-
-- [Capital Distributor](./capital-distributor.md) explains how the DAO pays a claim.
-- [The campaign lifecycle](./capital-distributor/campaigns.md) explains timing, cumulative amounts, fees and redirection.
-- [The Merkle allocation guide](./capital-distributor/merkle-allocations.md) shows how to encode proofs and update a root.
-- [The payout reference](./capital-distributor/payouts.md) lists the calls the DAO must authorize for each payout.
-- [Setup and administration](./capital-distributor/setup.md) explains installation permissions and the registries.
+- [VE Governance](./ve-governance.md) explains how a DAO can use locked tokens to allocate a budget.
+- [Setup and Permissions](./ve-governance/setup.md) covers installation and the settings the DAO controls.
+- [Positions](./ve-governance/positions.md) covers ownership, transfers, merges and splits.
+- [Voting Power](./ve-governance/voting-power.md) compares linear and flat curves.
+- [Delegation](./ve-governance/delegation.md) explains how the adapter supplies votes to a delegate.
+- [Gauge Voting](./ve-governance/gauge-voting.md) covers voting windows and how to read results.
+- [Withdrawals](./ve-governance/withdrawals.md) explains exit tickets and fees.
+- [Versions and Upgrades](./ve-governance/versions-and-upgrades.md) maps each setup to its contracts.
 
 ## Capital Tree
 
@@ -75,9 +66,18 @@ Compose and run recurring, automated capital flows for buybacks, swaps, treasury
 - [Capital Tree](./capital-tree.md) — the overview and reading paths. **Start here.**
 - [Concepts](./capital-tree/concepts.md) — how budgets, nodes, actions and splitters form a flow, with a worked example.
 - [Budgets](./capital-tree/budgets/index.md) — how much capital is available: a balance, a stream or a claimable entitlement.
-- [Actions](./capital-tree/actions/index.md) and [splitters](./capital-tree/splitters/index.md) — what happens to each allocation and how it branches.
+- [Actions](./capital-tree/actions/index.md) and [Splitters](./capital-tree/splitters/index.md) — what happens to each allocation and how it branches.
 - [Examples](./capital-tree/examples/index.md) — compose the pieces into buybacks, donations and distributions.
 - [Setup and permissions](./capital-tree/setup.md) — install a flow and control who can run or change it.
+- [Capital Tree vs Capital Distributor](./capital-tree/comparison.md) compares the flows each plugin supports.
+
+## Capital Distributor
+
+- [Capital Distributor](./capital-distributor.md) explains how a DAO pays claims from its treasury.
+- [Setup and Permissions](./capital-distributor/setup.md) covers installation and registration of strategies and encoders.
+- [Campaigns and Claims](./capital-distributor/campaigns.md) covers timing, fees and who can claim.
+- [Merkle Allocations](./capital-distributor/merkle-allocations.md) explains how to encode proofs and update a root.
+- [Payouts](./capital-distributor/payouts.md) lists the calls the DAO must authorize for each payout.
 
 ## Where to start
 

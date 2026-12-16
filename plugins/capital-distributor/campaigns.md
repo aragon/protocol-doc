@@ -1,11 +1,11 @@
 ---
 type: concept
-title: Distributor campaigns and claims
+title: Campaigns and Claims
 tags: [governance]
 source: osx-capital-distributor/src/CapitalDistributorPlugin.sol, osx-capital-distributor/src/interfaces/ICapitalDistributorPlugin.sol, osx-capital-distributor/src/utils/RatioUtils.sol
 ---
 
-# Distributor campaigns and claims
+# Campaigns and Claims
 
 A [Distributor](../capital-distributor.md) campaign sets who can claim a token, when they can claim it and how the DAO pays them.
 
