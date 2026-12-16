@@ -11,11 +11,6 @@ Both use a **correct-from-genesis one-shot factory**: everything is configured i
 
 - [The deployment checklist](./deployment-checklist.md) — the guarantees a safe production deployment ceremony enforces, and why each one matters.
 
-## Component deployment guides
-
-- [Deploy VE Governance](./ve-governance.md). Configure the v1.4 factory script, simulate the deployment and verify the installed contracts.
-- [Deploy Capital Distributor](./capital-distributor.md). Create a DAO or install the plugin in an existing DAO.
-
 ## Where to start
 
 Understand the [core](../core/index.md) (what gets deployed and why) before the factory (how it all gets deployed at once). Then read the [Protocol Factory](./protocol-factory.md) (standing up OSx itself) and the [DAO Launchpad](./dao-launchpad.md).

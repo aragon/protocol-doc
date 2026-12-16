@@ -57,7 +57,6 @@ Token holders lock tokens and vote on how to divide a budget.
 - [Reading gauge results](./ve-governance/gauge-voting.md) shows when to vote and how to take a reward snapshot.
 - [Withdrawing a position](./ve-governance/withdrawals.md) explains when holders can exit and how much they pay.
 - [Setup and administration](./ve-governance/setup.md) lists the v1.4 contracts and their permissions.
-- [Client examples](./ve-governance/clients.md) include [Katana's managed voting vault](./ve-governance/katana.md) and [Bedrock's seasonal resets](./ve-governance/bedrock.md).
 
 ## Capital Distributor
 

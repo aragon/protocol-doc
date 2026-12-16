@@ -37,6 +37,6 @@ The escrow rejects attempts to replace a nonzero curve, queue, clock or adapter 
 
 ## Other configurations
 
-Use the [version map](./versions-and-upgrades.md) to compare configurations and upgrade paths. The [deployment guide](../../deployment/ve-governance.md) covers v1.4 installation and verification.
+Use the [version map](./versions-and-upgrades.md) to compare configurations and upgrade paths. The [deployment guide](https://github.com/aragon/ve-governance/blob/develop/README.md#deployment-configuration) covers v1.4 installation and verification.
 
 To use escrow power for proposals, install a voting plugin that supports the adapter's timestamp clock.

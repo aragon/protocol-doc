@@ -29,5 +29,3 @@ Publish the amounts in a [Capital Distributor](./capital-distributor.md) campaig
 ## Set up governance
 
 The [setup guide](./ve-governance/setup.md) explains which contracts the factory installs and which [permissions](../core/permissions.md) the DAO receives.
-
-See how [other protocols](./ve-governance/clients.md) use gauges, including how [Katana](./ve-governance/katana.md) automates voting for vault depositors.

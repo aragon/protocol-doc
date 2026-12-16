@@ -20,7 +20,7 @@ Use the installed `distributor` and its `dao`. Set `condition` to helper `0` fro
 
 ## 1. Register the encoder
 
-The [deployment script](../deployment/capital-distributor.md) registers a vault encoder. Register the VE encoder separately under an unused ID. Anyone can register an ID, and the mapping is permanent. Before reusing an existing entry, check its implementation with `registeredTypes(id)`.
+The [deployment script](https://github.com/aragon/osx-capital-distributor/blob/development/script/Deploy.s.sol) registers a vault encoder. Register the VE encoder separately under an unused ID. Anyone can register an ID, and the mapping is permanent. Before reusing an existing entry, check its implementation with `registeredTypes(id)`.
 
 ```solidity
 bytes32 encoderId = bytes32("ve-lock");

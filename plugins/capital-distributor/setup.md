@@ -33,4 +33,4 @@ Check the implementation and fee terms in the factory before choosing an ID.
 
 The factory reuses an instance when the type ID, DAO, calling plugin and initialization parameters match. An instance stores each campaign's root, vault or escrow by campaign ID. The plugin initially owns the instance. Both the owner and the DAO can manage it.
 
-Follow the [deployment guide](../../deployment/capital-distributor.md) for a new DAO. An existing DAO can install Distributor through its current governance process.
+Follow the [deployment guide](https://github.com/aragon/osx-capital-distributor/blob/development/README.md#guides-and-source) for a new DAO. An existing DAO can install Distributor through its current governance process.

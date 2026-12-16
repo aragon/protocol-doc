@@ -3,7 +3,7 @@
 ## 2026-12-15
 
 - Edited the VE Governance and Capital Distributor guides and references for clarity.
-- Updated the VE Governance and Capital Distributor source snapshots, added five client references and documented Merkle claims that create VE positions.
+- Updated the VE Governance and Capital Distributor source snapshots and documented Merkle claims that create VE positions.
 
 ## 2026-11-30
 
@@ -16,14 +16,10 @@
 
 ## 2026-10-29
 
-- Added a Bedrock reference case covering growing voting power, seasonal resets, and the component checks needed to adapt that design; linked it from the selected VE client examples.
-
-- Added primary-source client examples and a Katana reference case covering vKAT positions, avKAT vault shares, and Merkl rewards. Recorded the external documentation snapshot and the limits of deployment verification.
-
 - Added source-pinned VE Governance concepts and a holder/integration walkthrough for the v1.4 component set, including persistent gauge accounting and withdrawal tickets.
 - Added source-pinned Capital Distributor concepts and a Merkle campaign walkthrough, including treasury funding, conditional execution, cumulative claims, and fees; connected both components through the navigation and allocation workflow.
 
-- Consolidated component deployment, VE version/upgrade guidance, and Merkle tooling into this documentation set; removed repeated permission tables and proof recipes, with build and test instructions owned by repository READMEs.
+- Consolidated VE version and upgrade guidance and Merkle tooling. Removed repeated permission tables and proof recipes.
 
 ## 2026-10-16
 

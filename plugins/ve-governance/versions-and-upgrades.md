@@ -71,4 +71,4 @@ The [audit directory](https://github.com/aragon/ve-governance/tree/de5ecc39adbba
 
 Review any differences in curve coefficients, implementations or migration paths separately.
 
-See the [repository README](https://github.com/aragon/ve-governance/blob/develop/README.md) for build and test commands and the [deployment guide](../../deployment/ve-governance.md) for configuration and verification.
+See the [VE repository](https://github.com/aragon/ve-governance/blob/develop/README.md#deployment-configuration) for deployment configuration and verification.
