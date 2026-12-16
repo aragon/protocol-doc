@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">Example withdrawal fees by ticket type</title>
+  <desc id="desc">The shaded intervals show when withdrawal is unavailable. The fixed ticket charges 2% from day four. Both other tickets start at 5% on day one. The tiered rate drops after day four. The dynamic rate falls steadily to 2% by day four.</desc>
+  <rect width="680" height="410" rx="14" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#20354b">
+    <text x="22" y="32" font-size="19" font-weight="600">Example withdrawal fees</text>
+    <rect x="418" y="18" width="18" height="16" rx="2" fill="#d9e2ef"/>
+    <text x="445" y="32">Withdrawal unavailable</text>
+    <path d="M166 60h300v72H166zM166 162h75v72h-75zM166 264h75v72h-75z" fill="#d9e2ef"/>
+    <path d="M166 66H616M166 126H616M166 168H616M166 228H616M166 270H616M166 330H616M241 60V346M466 60V346" fill="none" stroke="#b3c3d8" stroke-dasharray="4 4"/>
+    <g font-weight="600"><text x="22" y="102">Fixed</text><text x="22" y="204">Tiered</text><text x="22" y="306">Dynamic</text></g>
+    <g text-anchor="end"><text x="153" y="72">5%</text><text x="153" y="132">2%</text><text x="153" y="174">5%</text><text x="153" y="234">2%</text><text x="153" y="276">5%</text><text x="153" y="336">2%</text></g>
+    <path d="M466 126H616M241 168H466M466 228H616M241 270L466 330H616" stroke="#1555bb" stroke-width="4" fill="none"/>
+    <g fill="#1555bb"><circle cx="466" cy="126" r="5"/><circle cx="241" cy="168" r="5"/><circle cx="466" cy="168" r="5"/><circle cx="241" cy="270" r="5"/><circle cx="466" cy="330" r="5"/></g>
+    <circle cx="466" cy="228" r="5" fill="#f5f8fc" stroke="#1555bb" stroke-width="3"/>
+    <text x="480" y="207" font-size="14">After day 4</text>
+    <g text-anchor="middle"><text x="166" y="362">0</text><text x="241" y="362">1</text><text x="316" y="362">2</text><text x="391" y="362">3</text><text x="466" y="362">4</text><text x="541" y="362">5</text><text x="616" y="362">6</text><text x="391" y="392">Days since the withdrawal request</text></g>
+  </g>
+</svg>

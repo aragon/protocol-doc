@@ -4,7 +4,7 @@ okf_version: "0.1"
 
 # Aragon OSx Protocol
 
-The developer knowledge base for the EVM protocol behind Aragon: the **OSx** core, the **governance plugins**, and the **helpers and tooling** that make them run. It is written for developers building on and integrating with the protocol in Solidity.
+The developer knowledge base for the EVM protocol behind Aragon: the **OSx** core, the **governance, allocation, and distribution plugins**, and the **helpers and tooling** that make them run. It is written for developers building on and integrating with the protocol in Solidity.
 
 ## What the protocol is
 
@@ -28,14 +28,14 @@ Each plugin comes with a **setup** that specifies exactly what to deploy and whi
 1. [The DAO contract](./core/dao.md) — what a DAO actually *is*.
 2. [The permission system](./core/permissions.md) — how OSx decides who may do what.
 
-From there, follow [actions & execution](./core/execution.md) → [the plugin model](./framework/plugins.md) → the [governance plugins](./plugins/index.md). For plugin authoring, follow [base types](./framework/plugin-types.md) → [plugin setup](./framework/plugin-setup.md) → [PluginRepo](./framework/plugin-repo.md) → [the PluginSetupProcessor](./framework/plugin-setup-processor.md). You can also browse by area below.
+From there, follow [actions & execution](./core/execution.md) → [the plugin model](./framework/plugins.md) → the [plugins](./plugins/index.md). For plugin authoring, follow [base types](./framework/plugin-types.md) → [plugin setup](./framework/plugin-setup.md) → [PluginRepo](./framework/plugin-repo.md) → [the PluginSetupProcessor](./framework/plugin-setup-processor.md). You can also browse by area below.
 
 Browse by area:
 
 - **[Core](./core/index.md)** — the DAO contract and its permission system: what a DAO is and how it authorizes actions.
 - **[Common](./common/index.md)** — the shared cross-cutting primitives (now part of osx at `src/common`, formerly the standalone osx-commons): conditions, proposals, membership, ratio, auth, proxies, versioning.
 - **[Framework](./framework/index.md)** — what a plugin *is* and how it's built, published, and installed: the plugin model, base types, setup, PluginRepo, the PluginSetupProcessor, the factories, the registries.
-- **[Plugins](./plugins/index.md)** — the governance plugins (token voting, multisig, admin, staged proposals, lock-to-vote).
+- **[Plugins](./plugins/index.md)** include token voting, multisig, admin, staged proposals, lock-to-vote, VE Governance, Capital Tree and Capital Distributor.
 - **[Helpers](./helpers/index.md)** — protocol helpers: the condition library.
 - **[Deployment](./deployment/index.md)** — deploying the protocol and DAOs: the protocol factory and the DAO launchpad.
 - **[Tooling](./tooling/index.md)** — the tooling for building on OSx: the Foundry plugin template and the `just`/Foundry task runner.

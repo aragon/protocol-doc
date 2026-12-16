@@ -4,7 +4,7 @@ Linear, task-oriented, **Foundry-based** walkthroughs that link into the [concep
 
 Follow the reading order below, with links to the concepts each guide uses.
 
-**Before you start:** [Setup](./setup.md), the one-time Foundry project scaffold (start from the template, point at a deployed protocol) that every guide below assumes.
+**Before you start:** [Setup](./setup.md), the one-time Foundry project scaffold (start from the template, point at a deployed protocol) used by the DAO and plugin-authoring guides below.
 
 ## Understand
 
@@ -20,6 +20,14 @@ Follow the reading order below, with links to the concepts each guide uses.
 - [Manage permissions through governance](./manage-permissions.md) — grant/revoke as a proposal, attach a condition, rotate one safely in a single batch, and write a small custom condition.
 - [Install a plugin into a live DAO](./install-a-plugin.md) — the prepare → (temporary ROOT to the PSP) → apply → revoke flow, as a governed proposal.
 - [Update a plugin](./update-a-plugin.md) — prepare + apply via governance, the release/build rules, and the metadata-only fast path (and uninstalling).
+
+## Allocate and distribute resources
+
+- [Configure and Run a Gauge Vote](./use-ve-governance.md). Register gauges, test the vote and divide a DAO budget between projects.
+- [Distribute Tokens Through a Merkle Campaign](./distribute-tokens.md). Create a campaign, authorize transfers and verify a test payout.
+- [Turn a Distributor Claim into a VE Position](./distribute-ve-locks.md). Register the encoder and authorize the DAO to lock each payout.
+
+Use the build instructions in each component's README to run its Solidity examples.
 
 ## Build a plugin
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-labelledby="title desc">
+  <title id="title">Voting power of a 100-token position</title>
+  <desc id="desc">The linear curve starts at 100, reaches 150 at week 52 and levels off at 200 at week 104. The flat curve stays at 100.</desc>
+  <rect width="680" height="320" rx="14" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#20354b">
+    <text x="24" y="33" font-size="19" font-weight="600">Voting power for 100 locked tokens</text>
+    <path d="M72 76H626M72 156H626M72 236H626M72 76V236M292 76V236M512 76V236" fill="none" stroke="#c5d1df"/>
+    <g text-anchor="end"><text x="59" y="82">200</text><text x="59" y="162">150</text><text x="59" y="242">100</text></g>
+    <path d="M72 236L512 76H626" stroke="#1555bb" stroke-width="4" fill="none"/>
+    <path d="M72 236H626" stroke="#087366" stroke-width="4" stroke-dasharray="9 5"/>
+    <g fill="#1555bb"><circle cx="72" cy="236" r="5"/><circle cx="292" cy="156" r="5"/><circle cx="512" cy="76" r="5"/></g>
+    <g font-weight="600"><text x="549" y="105" fill="#1555bb">Linear</text><text x="549" y="220" fill="#087366">Flat</text></g>
+    <g text-anchor="middle"><text x="72" y="265">0</text><text x="292" y="265">52</text><text x="512" y="265">104</text><text x="349" y="299">Weeks since the recorded start</text></g>
+  </g>
+</svg>
